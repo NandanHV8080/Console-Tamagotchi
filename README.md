@@ -1,0 +1,26 @@
+**CONSOLE TAMAGOTCHI**
+
+**DESCRIPTION:**
+Console Tamagotchi is a terminal-based virtual pet game where players keep a pet alive by feeding, playing with, 
+and caring for it through text commands. Built by a team of four, it simulates hunger, mood, and energy that 
+change over time, with the pet growing through life stages or dying if neglected.
+
+**WHAT CONSOLE TAMAGOTCHI STOLE OUR ATTENTION:**
+A virtual pet that lives in the terminal looked simple, but it turned out to be a great fit for a team of four 
+with different strengths. For our two backend developers, it’s a real challenge in state management, event-driven 
+logic, and time-based simulation: hunger, mood, and energy all change even when nobody is playing. Our UI/UX member 
+saw a different puzzle, making a text-only interface feel alive through clear commands, readable output, and 
+expressive ASCII art. On the DevOps side, a small project like this still needs a proper pipeline for version 
+control, automated testing, CI/CD, and easy packaging, so anyone can run the pet with one command. It’s also fun, 
+and that kept us motivated from the first brainstorm.
+
+
+**ROLES:**
+The group roles involved in this project are as follows:
+
+**Roles**               |     **Assignee/s**
+Game Developer                Antu Das, Nandan HV
+Software engineer             Telman Hashimazade
+CLI UX Designer               Chao Zhiyu
+Narrative designer            Nandan HV, Chao Zhiyu
+Casual Gamer/end user         Antu Das
