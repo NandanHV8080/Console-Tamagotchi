@@ -14,6 +14,18 @@ expressive ASCII art. On the DevOps side, a small project like this still needs 
 control, automated testing, CI/CD, and easy packaging, so anyone can run the pet with one command. It’s also fun, 
 and that kept us motivated from the first brainstorm.
 
+## Project Issues
+
+### Core Features
+- [Give the pet a name](../../issues/20)
+- [Feed the pet](../../issues/21)
+- [Play with the pet](../../issues/22)
+- [Show current state of the pet](../../issues/23)
+- [Let the pet sleep](../../issues/24)
+- [Let the pet age](../../issues/25)
+- [Let the pet express its feelings through messages](../../issues/26)
+
+
 
 **ROLES:**
 The group roles involved in this project are as follows:
