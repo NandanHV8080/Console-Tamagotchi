@@ -14,6 +14,36 @@ expressive ASCII art. On the DevOps side, a small project like this still needs 
 control, automated testing, CI/CD, and easy packaging, so anyone can run the pet with one command. It’s also fun, 
 and that kept us motivated from the first brainstorm.
 
+## Development Environment
+
+### Primary IDE
+Visual Studio Code (VS Code) is the recommended IDE for this project.
+
+### Programming Language
+- Python 3.x
+
+### Recommended Extensions
+- Python (Microsoft)
+- Pylance
+- Python Debugger
+
+### Version Control
+- Git for version control.
+- GitLab for repository hosting and collaboration.
+
+### Supported Operating Systems
+- Windows 10/11
+- Linux
+- macOS
+
+### Environment Documentation
+For detailed development environment information, compatibility, and fallback editors, see:
+- [Development Environment](docs/environment.md)
+- [Setup Guide](docs/setup.md)
+
+### Environment Verification
+Team members should report their IDE, IDE version, operating system, Python version, and Git version in the **IDE Environment Verified** issue.
+
 ## Project Issues
 
 ### Core Features
