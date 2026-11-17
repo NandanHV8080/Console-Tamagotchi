@@ -159,3 +159,5 @@ if __name__ == "__main__":
     main()
 
 #python -m src.tamagotchi_status -> In order to run the code
+
+#Validate everything once by running the source code and also by checking the unittest in order to ensure code accuracy and everything works first
