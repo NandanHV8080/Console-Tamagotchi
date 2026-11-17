@@ -55,6 +55,25 @@ Team members should report their IDE, IDE version, operating system, Python vers
 - [Let the pet age](../../issues/25)
 - [Let the pet express its feelings through messages](../../issues/26)
 
+## Project Structure
+
+The project is organized into separate directories to make development easier and improve navigation.
+
+### Directory Overview
+
+- `src/tamagotchi/` – Contains the main Python source code of the game.
+- `tests/` – Contains automated tests for game functionality.
+- `docs/` – Contains project documentation and technical information.
+- `docs/user/` – Contains user guides and instructions for playing the game.
+- `resources/` – Stores game resources, including ASCII art and other visual elements.
+
+### Why This Structure?
+
+We chose this structure to keep the project organized and easy to maintain.
+
+Separating source code, tests, documentation, and resources allows all four team members to work on different parts of the project without creating unnecessary confusion.
+
+This structure also makes it easier to expand the game with new features in the future.
 
 
 **ROLES:**
@@ -63,6 +82,7 @@ The group roles involved in this project are as follows:
 **Roles**               |     **Assignee/s**
 Game Developer                Antu Das, Nandan HV
 Software engineer             Telman Hashimazade
-CLI UX Designer               Chao Zhiyu
+CLI UX Designer               Chao Zhiyu, Alikhan Hamidov
 Narrative designer            Nandan HV, Chao Zhiyu
-Casual Gamer/end user         Antu Das
+Casual Gamer/end user         Maintainers
+Tester                        Alikhan Hamidov
