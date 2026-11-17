@@ -124,17 +124,17 @@ Other alternatives include:
 
 Each team member should verify the following:
 
-- [ ] VS Code is installed and working.
-- [ ] Python interpreter is detected.
-- [ ] Python syntax highlighting works.
-- [ ] Python debugging works.
-- [ ] Git integration works.
-- [ ] Integrated terminal works.
-- [ ] The project runs successfully.
-- [ ] The fallback editor is available.
+- [✔️] VS Code is installed and working.
+- [✔️] Python interpreter is detected.
+- [✔️] Python syntax highlighting works.
+- [✔️] Python debugging works.
+- [✔️] Git integration works.
+- [✔️] Integrated terminal works.
+- [✔️] The project runs successfully.
+- [✔️] The fallback editor is available.
 
 Any compatibility problems or operating-system-specific workarounds should be reported to the team.
 
 ---
 
-**Recommendation:** Use Visual Studio Code, Python 3.x and Git as the common development environment for the Console Tamagotchi project.
+**Recommendation:** Use Visual Studio Code, Python 3.10.x and Git as the common development environment for the Console Tamagotchi project.
