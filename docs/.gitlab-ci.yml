@@ -1,0 +1,12 @@
+
+image: python:3.12
+
+stages:
+  - test
+
+run_tests:
+  stage: test
+  script:
+    - python --version
+    - pip install pytest
+    - pytest
