@@ -52,6 +52,7 @@ The group roles involved in this project are as follows:
 **Roles**               |     **Assignee/s**
 Game Developer                Antu Das, Nandan HV
 Software engineer             Telman Hashimazade
-CLI UX Designer               Chao Zhiyu
+CLI UX Designer               Chao Zhiyu, Alikhan Hamidov
 Narrative designer            Nandan HV, Chao Zhiyu
-Casual Gamer/end user         Antu Das
+Casual Gamer/end user         Maintainers
+Tester                        Alikhan Hamidov
