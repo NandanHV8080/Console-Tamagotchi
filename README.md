@@ -20,7 +20,7 @@ and that kept us motivated from the first brainstorm.
 Visual Studio Code (VS Code) is the recommended IDE for this project.
 
 ### Programming Language
-- Python 3.x
+- Python 3.12.x
 
 ### Recommended Extensions
 - Python (Microsoft)
