@@ -14,6 +14,34 @@ expressive ASCII art. On the DevOps side, a small project like this still needs 
 control, automated testing, CI/CD, and easy packaging, so anyone can run the pet with one command. It’s also fun,
 and that kept us motivated from the first brainstorm.
 
+** Priority order for the features:**
+1. Show the current state of the pet - Must have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/23)
+
+2. Let the pet age - Should have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/25)
+
+3. Play with the pet - Must have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/22)
+
+4. Let the pet express it's feelings - Should have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/26)
+
+5. Feed the pet - Should have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/21)
+ 
+6. Give the pet a name - Should have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/20)
+
+7. Let the pet sleep  - Should have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/24)
+
+
+** Features waiting for approval by the maintainers for production: **
+1. Game over and start a new pet - Must have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/37)
+
+2. Save and load the pet - Should have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/34)
+
+3. Choose the pet type - Should have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/33)
+
+4. Rename the pet - Could have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/35)
+
+5. Take the pet to the vet - Could have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/36)
+
+
 ## Development Environment
 
 ### Primary IDE
