@@ -1,11 +1,7 @@
-"""Pet aging for Console Tamagotchi - the "Let the pet age" feature.
+"""Tick-based aging and life-stage transitions for Console Tamagotchi.
 
-The pet's age is driven by an internal tick clock, not by player input.
-Every AgingClock.tick() call advances the clock; each full day of ticks
-adds one day to the pet's age, and the pet moves through the life stages
-defined in STAGE_START_DAYS. A dead pet does not age.
-
-Standard library only (Python 3.12+). No external dependencies.
+The clock advances only when its ``tick`` method is called. An in-game day
+contains a configurable number of ticks; no wall-clock timer runs here.
 """
 
 from collections.abc import Mapping
@@ -13,28 +9,30 @@ from dataclasses import dataclass
 
 from src.tamagotchi_status import Pet, Stage
 
-# ---------------------------------------------------------------------------
-# Configuration (all aging thresholds live here so they are easy to change)
-# ---------------------------------------------------------------------------
-TICKS_PER_DAY = 24  # e.g. one tick = one in-game hour
 
-# (stage, age in days at which the stage begins). Must start at day 0,
-# be strictly increasing, and list the stages in life order.
+TICKS_PER_DAY = 24
+# Keep thresholds ordered: the last threshold not exceeding age wins.
 STAGE_START_DAYS: tuple[tuple[Stage, int], ...] = (
     (Stage.EGG, 0),
     (Stage.BABY, 1),
     (Stage.CHILD, 5),
     (Stage.ADULT, 12),
 )
-
 _STAGE_ORDER: list[Stage] = [stage for stage, _ in STAGE_START_DAYS]
 
 
-# ---------------------------------------------------------------------------
-# Stage logic
-# ---------------------------------------------------------------------------
 def stage_for_age(age_days: int) -> Stage:
-    """Return the life stage a pet of the given age belongs to."""
+    """Find the life stage matching an age in whole in-game days.
+
+    Args:
+        age_days: Nonnegative whole-day age.
+
+    Returns:
+        Latest stage whose starting age does not exceed ``age_days``.
+
+    Raises:
+        ValueError: If ``age_days`` is negative.
+    """
     if age_days < 0:
         raise ValueError("age_days must not be negative")
     current = STAGE_START_DAYS[0][0]
@@ -47,16 +45,36 @@ def stage_for_age(age_days: int) -> Stage:
 
 
 def grown_message(name: str, stage: Stage) -> str:
-    """Build the message shown when a pet reaches a new stage."""
+    """Build the announcement displayed when a pet reaches a stage.
+
+    Args:
+        name: Pet name to include in the announcement.
+        stage: Newly reached stage.
+
+    Returns:
+        A sentence such as ``"Mochi has grown into a child!"``.
+    """
     word = stage.value.lower()
     article = "an" if word[0] in "aeiou" else "a"
     return f"{name} has grown into {article} {word}!"
 
 
 def advance_age(pet: Pet, days: int = 1) -> list[str]:
-    """Age the pet by `days` days and return one message per new stage reached.
+    """Advance a living pet's age and announce each newly reached stage.
 
-    A dead pet does not age. The stage never moves backwards.
+    Args:
+        pet: Pet to modify in place.
+        days: Nonnegative number of in-game days to advance.
+
+    Returns:
+        Stage-change messages in life-stage order; empty if none occurred
+        or the pet is dead.
+
+    Raises:
+        ValueError: If ``days`` is negative.
+
+    Side effects:
+        Increments ``pet.age_days`` and may update ``pet.stage``.
     """
     if days < 0:
         raise ValueError("days must not be negative")
@@ -67,53 +85,81 @@ def advance_age(pet: Pet, days: int = 1) -> list[str]:
     old_index = _STAGE_ORDER.index(pet.stage)
     new_stage = stage_for_age(pet.age_days)
     new_index = _STAGE_ORDER.index(new_stage)
+    # A loaded or externally assigned stage must never regress during aging.
     if new_index <= old_index:
         return []
 
     pet.stage = new_stage
+    # Large jumps report every crossed stage, not just the final stage.
     return [
         grown_message(pet.name, stage)
         for stage in _STAGE_ORDER[old_index + 1 : new_index + 1]
     ]
 
 
-# ---------------------------------------------------------------------------
-# Tick clock
-# ---------------------------------------------------------------------------
 @dataclass
 class AgingClock:
-    """Counts ticks and converts them into days of pet age."""
+    """Accumulate ticks until full in-game days have elapsed.
+
+    Args:
+        ticks_per_day: Positive number of ticks making one day.
+        ticks_into_day: Already accumulated ticks, from zero up to but
+            excluding ``ticks_per_day``.
+
+    Raises:
+        ValueError: If the settings are outside these ranges.
+    """
 
     ticks_per_day: int = TICKS_PER_DAY
     ticks_into_day: int = 0
 
     def __post_init__(self) -> None:
+        """Reject clock settings that cannot represent a partial day."""
         if self.ticks_per_day < 1:
             raise ValueError("ticks_per_day must be at least 1")
         if not 0 <= self.ticks_into_day < self.ticks_per_day:
             raise ValueError("ticks_into_day must be between 0 and ticks_per_day - 1")
 
     def tick(self, pet: Pet, ticks: int = 1) -> list[str]:
-        """Advance the clock and age the pet. Returns stage-change messages.
+        """Apply ticks to a living pet and advance full days of age.
 
-        A dead pet does not age and the clock does not advance for it.
+        Args:
+            pet: Pet whose age may advance.
+            ticks: Nonnegative number of elapsed simulation ticks.
+
+        Returns:
+            Any stage-change announcements generated by elapsed days.
+
+        Raises:
+            ValueError: If ``ticks`` is negative.
+
+        Side effects:
+            Advances ``ticks_into_day`` and may change the pet's age and
+            stage. Dead pets leave both the clock and pet unchanged.
         """
         if ticks < 0:
             raise ValueError("ticks must not be negative")
         if not pet.is_alive:
             return []
 
+        # divmod preserves leftover ticks across calls without losing days.
         days, self.ticks_into_day = divmod(
             self.ticks_into_day + ticks, self.ticks_per_day
         )
         return advance_age(pet, days) if days else []
 
 
-# ---------------------------------------------------------------------------
-# Saving and restoring
-# ---------------------------------------------------------------------------
 def aging_to_dict(pet: Pet, clock: AgingClock) -> dict[str, int | str]:
-    """Return the aging state as plain data (JSON-friendly)."""
+    """Export age and partial-day progress as JSON-compatible data.
+
+    Args:
+        pet: Pet whose age and stage should be exported.
+        clock: Clock containing the partial-day tick count.
+
+    Returns:
+        Dictionary with ``age_days``, ``stage``, and ``ticks_into_day``.
+        This is only an aging snapshot, not a complete pet save file.
+    """
     return {
         "age_days": pet.age_days,
         "stage": pet.stage.name,
@@ -122,6 +168,7 @@ def aging_to_dict(pet: Pet, clock: AgingClock) -> dict[str, int | str]:
 
 
 def _read_int(data: Mapping[str, object], key: str) -> int:
+    """Read a required integer, rejecting booleans as invalid save values."""
     value = data.get(key)
     if isinstance(value, bool) or not isinstance(value, int):
         raise ValueError(f"invalid or missing '{key}' in aging save data")
@@ -129,11 +176,20 @@ def _read_int(data: Mapping[str, object], key: str) -> int:
 
 
 def restore_aging(pet: Pet, clock: AgingClock, data: Mapping[str, object]) -> None:
-    """Restore age, stage and clock progress from saved data.
+    """Restore a pet's age and clock progress from an aging snapshot.
 
-    The stage is derived from the saved age, so a pet can never end up in a
-    stage that contradicts its age (even if the thresholds were changed since
-    saving). Invalid data raises ValueError and leaves the pet untouched.
+    Args:
+        pet: Pet to update after successful validation.
+        clock: Clock to update after successful validation.
+        data: Mapping containing integer ``age_days`` and
+            ``ticks_into_day`` values. A saved ``stage`` is optional.
+
+    Raises:
+        ValueError: If either required value is invalid or out of range.
+
+    Side effects:
+        On success, replaces the pet's age and stage and the clock's partial
+        ticks. On validation failure, leaves all three values unchanged.
     """
     age_days = _read_int(data, "age_days")
     ticks_into_day = _read_int(data, "ticks_into_day")
@@ -142,6 +198,7 @@ def restore_aging(pet: Pet, clock: AgingClock, data: Mapping[str, object]) -> No
     if not 0 <= ticks_into_day < clock.ticks_per_day:
         raise ValueError("ticks_into_day is out of range")
 
+    # Recompute the stage because thresholds may have changed since saving.
     pet.age_days = age_days
     pet.stage = stage_for_age(age_days)
     clock.ticks_into_day = ticks_into_day

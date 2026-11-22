@@ -23,8 +23,8 @@ and that kept us motivated from the first brainstorm.
 
 4. Let the pet express it's feelings - Should have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/26)
 
-5. Feed the pet - Should have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/21)
- 
+5. [Feed the pet](../../issues/21) - Should have
+
 6. Give the pet a name - Should have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/20)
 
 7. Let the pet sleep  - Should have [](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/24)

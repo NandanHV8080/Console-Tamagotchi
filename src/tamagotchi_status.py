@@ -1,26 +1,23 @@
+"""Pet state and read-only terminal status for Console Tamagotchi.
+
+This module owns the shared ``Pet`` model, mood rules, and the basic status
+and help commands. It neither advances game time nor implements care actions.
+"""
 
 from dataclasses import dataclass
 from enum import Enum
 
 
-# ---------------------------------------------------------------------------
-# Configuration
-# All stat thresholds and limits are defined here for easy maintenance.
-# ---------------------------------------------------------------------------
 STAT_MIN = 0
 STAT_MAX = 100
+HUNGRY_AT_OR_ABOVE = 70
+LOW_BELOW = 30
+SICK_BELOW = 40
+HAPPY_AT_OR_ABOVE = 50
 
-HUNGRY_AT_OR_ABOVE = 70   # Hunger at or above this value indicates hunger.
-LOW_BELOW = 30            # Energy or happiness below this value is a problem.
-SICK_BELOW = 40           # Health below this value indicates sickness.
-HAPPY_AT_OR_ABOVE = 50    # Minimum happiness required for a Happy mood.
 
-
-# ---------------------------------------------------------------------------
-# Pet model
-# ---------------------------------------------------------------------------
 class Stage(Enum):
-    """Define the possible life stages of the pet."""
+    """Life stages displayed by the game, from egg through adulthood."""
 
     EGG = "Egg"
     BABY = "Baby"
@@ -29,13 +26,27 @@ class Stage(Enum):
 
 
 def _clamp(value: int) -> int:
-    """Keep a stat value within the minimum and maximum allowed limits."""
+    """Limit a stat to the game's inclusive 0–100 range."""
     return max(STAT_MIN, min(STAT_MAX, value))
 
 
 @dataclass
 class Pet:
-    """Represent the pet and store its current attributes and statistics."""
+    """Store the current state shared by the game's features.
+
+    Args:
+        name: Name displayed in terminal messages.
+        stage: Current life stage; defaults to ``Stage.BABY``.
+        age_days: Age in whole in-game days.
+        hunger: Hunger level; larger values mean greater hunger.
+        happiness: Happiness level; larger values mean greater happiness.
+        energy: Energy level; larger values mean more energy.
+        health: Health level; zero indicates death.
+
+    Note:
+        Numeric stats are clamped to 0–100 at construction time, not on
+        subsequent direct attribute assignments.
+    """
 
     name: str
     stage: Stage = Stage.BABY
@@ -46,7 +57,7 @@ class Pet:
     health: int = 100
 
     def __post_init__(self) -> None:
-        """Clamp all pet statistics after initialization."""
+        """Normalize initial stat values to the supported range."""
         self.hunger = _clamp(self.hunger)
         self.happiness = _clamp(self.happiness)
         self.energy = _clamp(self.energy)
@@ -54,33 +65,34 @@ class Pet:
 
     @property
     def is_alive(self) -> bool:
-        """Check whether the pet is alive based on its health value."""
+        """Return whether this pet can still receive care (health above zero)."""
         return self.health > STAT_MIN
 
 
-# ---------------------------------------------------------------------------
-# Status display
-# Read-only functionality that never modifies pet statistics or advances time.
-# ---------------------------------------------------------------------------
 def _join_words(words: list[str]) -> str:
-    """Join multiple condition descriptions using commas and 'and'."""
+    """Combine condition words into a human-readable phrase."""
     if len(words) <= 1:
         return "".join(words)
     return ", ".join(words[:-1]) + " and " + words[-1]
 
 
 def describe_mood(pet: Pet) -> str:
-    """Determine and return the pet's current mood based on its statistics."""
+    """Describe the pet's current condition without changing its state.
 
-    # Check whether the pet has died or is currently sick.
+    Args:
+        pet: Pet whose current health, hunger, energy, and happiness are read.
+
+    Returns:
+        A condition such as ``"Happy"``, ``"Hungry and tired"``,
+        ``"Sick"``, or ``"Dead"``.
+    """
     if not pet.is_alive:
         return "Dead"
+    # Sickness has priority over ordinary discomfort to avoid conflicting labels.
     if pet.health < SICK_BELOW:
         return "Sick"
 
-    # Collect all conditions affecting the pet's mood.
     problems: list[str] = []
-
     if pet.hunger >= HUNGRY_AT_OR_ABOVE:
         problems.append("hungry")
     if pet.energy < LOW_BELOW:
@@ -88,30 +100,34 @@ def describe_mood(pet: Pet) -> str:
     if pet.happiness < LOW_BELOW:
         problems.append("sad")
 
-    # Return the combined conditions if any problems are detected.
+    # Multiple simultaneous needs are reported rather than hiding all but one.
     if problems:
         return _join_words(problems).capitalize()
-
-    # Otherwise, determine whether the pet is Happy or Okay.
     return "Happy" if pet.happiness >= HAPPY_AT_OR_ABOVE else "Okay"
 
 
 def _format_age(days: int) -> str:
-    """Format the pet's age with the correct singular or plural unit."""
+    """Return an age with its singular or plural day unit."""
     return f"{days} day" if days == 1 else f"{days} days"
 
 
 def format_status(pet: Pet) -> str:
-    """Generate a readable text summary of the pet's current state."""
+    """Render the pet's status for the terminal without mutating it.
 
-    # Display a special message if the pet has died.
+    Args:
+        pet: Pet to display.
+
+    Returns:
+        Multiline text with age, stage, stats, and mood for a living pet.
+        A deceased pet receives a short death message instead of normal stats.
+    """
+    # A deceased pet should not appear to have actionable needs.
     if not pet.is_alive:
         return (
             f"Name: {pet.name}\n"
             f"{pet.name} has died. It lived for {_format_age(pet.age_days)}."
         )
 
-    # Display the pet's complete current statistics and mood.
     return (
         f"Name: {pet.name}\n"
         f"Stage: {pet.stage.value} | Age: {_format_age(pet.age_days)}\n"
@@ -123,10 +139,6 @@ def format_status(pet: Pet) -> str:
     )
 
 
-# ---------------------------------------------------------------------------
-# CLI
-# Command-line interface for interacting with the Tamagotchi game.
-# ---------------------------------------------------------------------------
 HELP_TEXT = (
     "Available commands:\n"
     "  status  - show your pet's current state\n"
@@ -136,30 +148,32 @@ HELP_TEXT = (
 
 
 def handle_command(pet: Pet, raw: str) -> str:
-    """Process a user command and return the appropriate response."""
+    """Respond to the status module's supported commands.
 
-    # Normalize the command by removing whitespace and converting to lowercase.
+    Args:
+        pet: Pet to inspect; it is never modified.
+        raw: User input, case-insensitive with surrounding space ignored.
+
+    Returns:
+        Formatted status, help text, an unknown-command message, or an
+        empty string for blank input.
+    """
     command = raw.strip().lower()
-
     if command == "":
         return ""
-
-    # Display the current pet status.
     if command == "status":
         return format_status(pet)
-
-    # Display the available commands.
     if command == "help":
         return HELP_TEXT
-
-    # Return a message for commands that are not recognized.
     return f"Unknown command '{raw.strip()}'. Type 'help' to see available commands."
 
 
 def main() -> None:
-    """Initialize the pet and run the interactive command-line game."""
+    """Run the standalone status-only demonstration until the user exits.
 
-    # Create the default pet with its initial statistics.
+    This entry point uses sample pet values. For the integrated aging game,
+    run ``python -m src.game`` instead.
+    """
     pet = Pet(
         name="Mochi",
         stage=Stage.BABY,
@@ -169,30 +183,20 @@ def main() -> None:
         energy=65,
         health=100,
     )
-
-    # Display the welcome message.
     print(f"Welcome! {pet.name} is waiting for you. Type 'help' for commands.")
-
-    # Continuously accept and process commands until the user exits.
     while True:
         try:
             raw = input("> ")
         except (EOFError, KeyboardInterrupt):
             print("\nGoodbye!")
             break
-
-        # Handle exit commands separately.
         if raw.strip().lower() in ("quit", "exit"):
             print("Goodbye!")
             break
-
-        # Process the command and display its response when available.
         output = handle_command(pet, raw)
-
         if output:
             print(output)
 
 
-# Run the game when this module is executed directly.
 if __name__ == "__main__":
     main()
