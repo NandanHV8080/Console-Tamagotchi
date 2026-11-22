@@ -1,4 +1,4 @@
-# Development Environment and Compatibility
+﻿# Development Environment and Compatibility
 
 ## 1. Primary IDE / Editor
 
@@ -124,17 +124,17 @@ Other alternatives include:
 
 Each team member should verify the following:
 
-- [✔️] VS Code is installed and working.
-- [✔️] Python interpreter is detected.
-- [✔️] Python syntax highlighting works.
-- [✔️] Python debugging works.
-- [✔️] Git integration works.
-- [✔️] Integrated terminal works.
-- [✔️] The project runs successfully.
-- [✔️] The fallback editor is available.
+- [âœ”ï¸] VS Code is installed and working.
+- [âœ”ï¸] Python interpreter is detected.
+- [âœ”ï¸] Python syntax highlighting works.
+- [âœ”ï¸] Python debugging works.
+- [âœ”ï¸] Git integration works.
+- [âœ”ï¸] Integrated terminal works.
+- [âœ”ï¸] The project runs successfully.
+- [âœ”ï¸] The fallback editor is available.
 
 Any compatibility problems or operating-system-specific workarounds should be reported to the team.
 
 ---
 
-**Recommendation:** Use Visual Studio Code, Python 3.10.x and Git as the common development environment for the Console Tamagotchi project.
+**Recommendation:** Use Visual Studio Code, Python 3.12.x and Git as the common development environment for the Console Tamagotchi project.
