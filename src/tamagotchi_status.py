@@ -55,8 +55,6 @@ class Pet:
     happiness: int = 50
     energy: int = 50
     health: int = 100
-    boredom: int = 50
-    sleeping: bool = False
 
     def __post_init__(self) -> None:
         """Normalize initial stat values to the supported range."""
@@ -64,7 +62,6 @@ class Pet:
         self.happiness = _clamp(self.happiness)
         self.energy = _clamp(self.energy)
         self.health = _clamp(self.health)
-        self.boredom = _clamp(self.boredom)
 
     @property
     def is_alive(self) -> bool:
