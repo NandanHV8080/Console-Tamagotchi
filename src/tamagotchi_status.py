@@ -2,6 +2,13 @@
 
 This module owns the shared ``Pet`` model, mood rules, and the basic status
 and help commands. It neither advances game time nor implements care actions.
+
+Store the state shared by the game's features.
+
+Attributes:
+    sleeping: Whether the pet is currently sleeping.
+    boredom: Boredom level from 0 to 100;
+        larger values indicate greater boredom.
 """
 
 from dataclasses import dataclass
@@ -55,9 +62,12 @@ class Pet:
     happiness: int = 50
     energy: int = 50
     health: int = 100
+    sleeping: bool = False
+    boredom: int = 50
 
     def __post_init__(self) -> None:
         """Normalize initial stat values to the supported range."""
+        self.boredom = _clamp(self.boredom)
         self.hunger = _clamp(self.hunger)
         self.happiness = _clamp(self.happiness)
         self.energy = _clamp(self.energy)
