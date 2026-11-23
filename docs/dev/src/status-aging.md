@@ -1,9 +1,9 @@
-# Status and Aging Implementation
+# Status and Aging Overview
 
-**Owner:** Nandan — core status issue #23, aging issue #25.
+**Maintainer:** Nandan. **Issues:** #23 status, #25 aging.
 
-`Pet` in `src/tamagotchi_status.py` holds age, stage, numeric stats, and sleeping state. `format_status` and `describe_mood` are read-only, so merely checking status cannot change gameplay. `AgingClock` in `src/aging.py` accumulates partial ticks and turns 24 ticks into one in-game day. `stage_for_age` uses configurable thresholds and `advance_age` reports each crossed stage. Dead pets never advance. Existing `test_aging.py` and `test_tamagotchi_status.py` should be preserved and run alongside `test_integration.py`.
+The shared `Pet` lives in `src/tamagotchi_status.py`. `format_status` and `describe_mood` read its current condition without mutation. `AgingClock` in `src/aging.py` accumulates ticks and advances age after full in-game days; the stage thresholds are egg at day 0, baby at day 1, child at day 5, and adult at day 12. Large jumps report each stage crossed. Dead pets no longer age.
 
-**Integration:** `GameSession.advance()` is the sole coordinator of aging and sleep recovery. There is no separate `Pet` implementation per feature. `GameSession.command('status')` never advances time; the interactive `main()` catches up elapsed ticks before dispatch, preserving read-only status rendering.
+`GameSession.advance()` coordinates aging and sleeping using the same pet. Interactive elapsed-time catch-up occurs **before** status rendering, not inside it. `tests/test_aging.py`, `tests/test_tamagotchi_status.py`, `tests/test_game.py`, and `tests/test_integration.py` contain relevant checks.
 
-**Docstring evidence:** After merge, insert actual commit-pinned GitLab links to `Pet`, `format_status`, `AgingClock.tick` and the reason comment describing stage-transition ordering.
+Detailed documentation is available in [Aging](aging.md) and [Status](tamagotchi_status.md). Add actual commit-pinned GitLab source permalinks to these documents after the related implementation is merged.

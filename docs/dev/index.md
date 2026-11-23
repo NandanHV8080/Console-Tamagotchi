@@ -1,8 +1,22 @@
 # Console Tamagotchi — Developer Guide
 
-The application shares one `Pet` dataclass defined in `src/tamagotchi_status.py`. `src/aging.py` owns the clock and stage thresholds, while `src/game.py` coordinates the single `GameSession` used by the CLI. Feature modules `naming.py`, `care.py`, `play.py`, and `feelings.py` perform small, independently testable operations on the pet. Tests under `tests/` verify both acceptance criteria and the integrated command loop.
+## Architecture
 
-## Start and test
+One shared `Pet` dataclass in `src/tamagotchi_status.py` owns the current pet state. The CLI entry point `src/game.py` creates a `GameSession` containing the pet, an `AgingClock`, and the remaining sleep duration. Feature modules read or update the same pet; no module should create a second persistent state model.
+
+| Module | Maintainer | Role |
+| --- | --- | --- |
+| `src/tamagotchi_status.py` | Nandan | `Pet`, `Stage`, mood and read-only status formatting |
+| `src/aging.py` | Nandan | Tick accumulation, life-stage thresholds, age export/restore helpers |
+| `src/game.py` | Nandan (integration) | Command dispatch, session and elapsed-time handling |
+| `src/naming.py` | Chao | Name validation, pet creation and startup prompt |
+| `src/care.py` | Telman | Feeding, sleep initiation and energy recovery |
+| `src/play.py` | Antu | Happiness, boredom and energy changes from play |
+| `src/feelings.py` | Antu | Read-only context-aware emotional messages |
+
+## Setup and testing
+
+Use Python 3.12, following [Setup](../setup.md) and [Environment](../environment.md). From the repository root:
 
 ```bash
 python -m pip install -r requirements-dev.txt
@@ -10,37 +24,40 @@ python -m pytest -v
 python -m src.game
 ```
 
-## Source contracts and responsibilities
+The project's `.gitlab-ci.yml` runs pytest in a Python 3.12 image. Check the actual GitLab pipeline status before reporting CI success.
 
-| Module | Owner | Responsibilities |
-| --- | --- | --- |
-| `tamagotchi_status.py` | Nandan | `Pet`, `Stage`, status/mood rendering; no mutation while rendering |
-| `aging.py` | Nandan | `AgingClock`, stage thresholds, tick accounting |
-| `game.py` | Nandan (integration) | `GameSession`, command dispatch, CLI entry point |
-| `naming.py` | Chao | Name validation and pet creation |
-| `care.py` | Telman | Feeding, sleep start, sleep recovery |
-| `play.py` | Antu | Playing rules and stat effects |
-| `feelings.py` | Antu | Read-only state-based reactions |
+## Behavior contracts
 
-The `Pet` object is the only shared state. Feature modules must not import `src.game` to avoid cycles. `GameSession` owns sleep duration; `care.py` is independent of the CLI. `status` is read-only. `wait` advances the same `AgingClock` as elapsed-time catch-up.
+- `GameSession.command(raw)` returns text rather than printing; `main()` handles interactive I/O.
+- `GameSession.advance(ticks)` advances aging and active sleep; negative tick counts are rejected.
+- `status` and `feelings` inspect state without changing it. The interactive loop independently catches up elapsed time before dispatch.
+- Playing, feeding and sleeping enforce state restrictions and keep statistics within allowed limits.
+- `AgingClock` counts 24 ticks per in-game day by default. The CLI converts elapsed time to one tick per 10 seconds, evaluated on the next input.
+- Existing test modules under `tests/` cover feature behavior and the integrated CLI; keep previous regression tests when updating interfaces.
 
-## Code documentation
+## Module documentation
 
-Public functions and classes should have docstrings describing inputs, outputs, exceptions, and side effects; inline comments should explain **why**, not repeat obvious syntax. Documentation must be kept consistent with implementation. For course evidence, replace the following with real **commit-pinned GitLab source line permalinks** after merge:
-
-- [Pet status docstring](REPLACE_WITH_GITLAB_COMMIT_PERMALINK)
-- [Aging reason comment](REPLACE_WITH_GITLAB_COMMIT_PERMALINK)
-- [Play function docstring](REPLACE_WITH_GITLAB_COMMIT_PERMALINK)
-- [Sleep decision comment](REPLACE_WITH_GITLAB_COMMIT_PERMALINK)
-- [Name validator docstring](REPLACE_WITH_GITLAB_COMMIT_PERMALINK)
-
-## Further guides
-
-- [Status and aging](src/status-aging.md)
-- [Playing and feelings](src/play-feelings.md)
-- [Feeding and sleeping](src/feed-sleep.md)
+- [Status implementation](src/tamagotchi_status.md)
+- [Aging implementation](src/aging.md)
+- [Integrated CLI](src/game.md)
 - [Naming](src/naming.md)
+- [Playing and feelings](src/play-feelings.md)
+- [Feeding and sleeping](src/care.md)
+- [Status/aging overview](src/status-aging.md)
 
-## Known limits
+## Documentation evidence required for course review
 
-Needs do not automatically decay over time in this delivery; the separate needs-progression issue awaits approval. Death/reset and persistence are also proposed features and not included. Wall-time ticks are processed when the next input is submitted, so an idle terminal does not autonomously repaint. The integration team must compare this implementation with the live GitLab branch and resolve any pre-existing tests that expect different CLI startup behavior.
+Public functions/classes should have clear docstrings describing parameters, return values, exceptional inputs and side effects. Inline comments should explain non-obvious decisions rather than narrate syntax. **After committing the reviewed source**, use GitLab's **Copy permalink** action on an actual docstring and an actual explanatory comment and insert their commit-pinned URLs into the related issue or this guide. Do not use placeholder or unverified GitLab links as evidence.
+
+## Branch, review and merge workflow
+
+1. Start from up-to-date `main` on a feature branch.
+2. Link the work to its corresponding GitLab feature issue.
+3. Update source, tests and user/developer documentation together.
+4. Run `python -m pytest -v`, verify the CLI manually, and check `git diff --check`.
+5. Push the branch, open an MR to `main`, and include actual test results, behavior demonstration, and any known limits.
+6. Obtain peer review and a successful CI pipeline before merging; only close feature issues when acceptance criteria and required maintainer approval are satisfied.
+
+## Current scope limits
+
+The seven original features are integrated. The separate automatic needs-progression feature, restart/game-over workflow, saving/loading, pet selection, renaming, and vet care remain proposed. There is no background terminal refresh and no cross-session time progression or persistence. The expanded feelings scope still needs maintainer confirmation.
