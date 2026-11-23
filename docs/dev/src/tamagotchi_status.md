@@ -45,8 +45,10 @@ The pet's state.
 | `happiness` | `int` | `50` | 0 to 100, higher is better. |
 | `energy` | `int` | `50` | 0 to 100, higher is better. |
 | `health` | `int` | `100` | 0 to 100. At 0 the pet is dead. |
+| `boredom` | `int` | `50` | Boredom level, from 0 to 100. |
+| `sleeping` | `bool` | `False` | Whether the pet is currently sleeping. |
 
-- Stats are clamped into `0..100` when the object is created (`150` becomes `100`, `-10` becomes `0`).
+- Numeric stats, including boredom, are clamped into `0..100` when the object is created (`150` becomes `100`, `-10` becomes `0`).
 - `Pet.is_alive` (property, `bool`): `True` while `health > 0`.
 
 ### `describe_mood(pet: Pet) -> str`
