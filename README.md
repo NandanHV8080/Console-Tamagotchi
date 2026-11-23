@@ -31,15 +31,15 @@ The initial release is **not** intended to include a graphical or mobile interfa
 
 ## Priority order — customer demonstration
 
-The order below is the proposed demonstration sequence; verify the same manual issue order in GitLab and link its view when available.
+The order below is the proposed demonstration sequence;
 
-1. [Give the pet a name](../../issues/20) — personalize the pet.
-2. [Show current state](../../issues/23) — reveal the pet's needs.
-3. [Play with the pet](../../issues/22) — demonstrate state-changing interaction.
-4. [Feed the pet](../../issues/21) — demonstrate care.
-5. [Let the pet sleep](../../issues/24) — recover energy.
-6. [Let the pet age](../../issues/25) — show progression.
-7. [Express its feelings](../../issues/26) — show context-sensitive feedback across actions.
+1. [Give the pet a name](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/20) — personalize the pet.
+2. [Show current state](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/23) — reveal the pet's needs.
+3. [Play with the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/22) — demonstrate state-changing interaction.
+4. [Feed the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/21) — demonstrate care.
+5. [Let the pet sleep](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/24) — recover energy.
+6. [Let the pet age](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/25) — show progression.
+7. [Express its feelings](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/26) — show context-sensitive feedback across actions.
 
 Approved additional features may be appended in an order agreed with the maintainer. **Do not confuse this list with the order in which developers need to implement dependencies.**
 
@@ -100,13 +100,13 @@ Team members should report their IDE, IDE version, operating system, Python vers
 ## Project Issues
 
 ### Core Features
-- [Give the pet a name](../../issues/20)
-- [Feed the pet](../../issues/21)
-- [Play with the pet](../../issues/22)
-- [Show current state of the pet](../../issues/23)
-- [Let the pet sleep](../../issues/24)
-- [Let the pet age](../../issues/25)
-- [Let the pet express its feelings through messages](../../issues/26)
+- [Give the pet a name](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/20)
+- [Feed the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/21)
+- [Play with the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/22)
+- [Show current state of the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/23)
+- [Let the pet sleep](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/24)
+- [Let the pet age](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/25)
+- [Let the pet express its feelings through messages](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/26)
 
 ## Project Structure
 
@@ -272,10 +272,10 @@ python -m py_compile src/aging.py src/game.py src/tamagotchi_status.py src/care.
 
 | Member | Primary responsibility | Secondary responsibility | Responsibility issue |
 | --- | --- | --- | --- |
-| **Nandan Hanumanthappa Veena** | Aging, status, shared simulation coordination | Source documentation, integration assistance | [#38](../../issues/38) |
-| **Antu Das** | Play interactions and emotional feedback | Feature planning and acceptance criteria | [#39](../../issues/39) |
-| **Telman Hashizade** | Feeding, sleeping, care-action integration | Debugging and technical coordination | [#40](../../issues/40) |
-| **Chao Zhiyu** | CLI experience and pet naming | User documentation and usability checks | [#41](../../issues/41) |
+| **Nandan Hanumanthappa Veena** | Aging, status, shared simulation coordination | Source documentation, integration assistance | [#38](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/38) |
+| **Antu Das** | Play interactions and emotional feedback | Feature planning and acceptance criteria | [#39](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/39) |
+| **Telman Hashizade** | Feeding, sleeping, care-action integration | Debugging and technical coordination | [#40](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/40) |
+| **Chao Zhiyu** | CLI experience and pet naming | User documentation and usability checks | [#41](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/41) |
 
 
 ## Current Development Status

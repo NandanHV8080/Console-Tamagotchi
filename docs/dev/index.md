@@ -61,3 +61,20 @@ Public functions/classes should have clear docstrings describing parameters, ret
 ## Current scope limits
 
 The seven original features are integrated. The separate automatic needs-progression feature, restart/game-over workflow, saving/loading, pet selection, renaming, and vet care remain proposed. There is no background terminal refresh and no cross-session time progression or persistence. The expanded feelings scope still needs maintainer confirmation.
+
+
+## Source Documentation Evidence
+
+### Example 1 — Public Function Docstring
+
+The `format_status()` function explains its purpose,
+input and return value.
+
+[View the format_status docstring in GitLab](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/blob/b1deceabc34b125b7ea4e337de678312700f4365/src/tamagotchi_status.py#L124)
+
+### Example 2 — Meaningful Inline Comment
+
+The status module documents why a deceased pet is
+displayed differently from a living pet.
+
+[View the explanatory inline comment in GitLab](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/blob/b1deceabc34b125b7ea4e337de678312700f4365/src/tamagotchi_status.py#L134)
