@@ -8,4 +8,4 @@ Future rename functionality should reuse `validate_name` instead of maintaining 
 
 **Tests:** `tests/test_naming.py` and integrated status tests.
 
-**Docstring evidence:** Add pinned GitLab links to `validate_name`, `create_pet` and `prompt_for_pet` after merge.
+**Docstring evidence:** After merging, use GitLab Copy permalink for `validate_name`, `create_pet`, and `prompt_for_pet` and insert the actual commit-pinned links in the issue or developer guide.

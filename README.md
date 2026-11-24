@@ -31,21 +31,22 @@ The initial release is **not** intended to include a graphical or mobile interfa
 
 ## Priority order — customer demonstration
 
+The order below is the proposed demonstration sequence;
 
-1. [Give the pet a name](../../issues/20) — personalize the pet.
-2. [Show current state](../../issues/23) — reveal the pet's needs.
-3. [Play with the pet](../../issues/22) — demonstrate state-changing interaction.
-4. [Feed the pet](../../issues/21) — demonstrate care.
-5. [Let the pet sleep](../../issues/24) — recover energy.
-6. [Let the pet age](../../issues/25) — show progression.
-7. [Express its feelings](../../issues/26) — show context-sensitive feedback across actions.
+1. [Give the pet a name](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/20) — personalize the pet.
+2. [Show current state](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/23) — reveal the pet's needs.
+3. [Play with the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/22) — demonstrate state-changing interaction.
+4. [Feed the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/21) — demonstrate care.
+5. [Let the pet sleep](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/24) — recover energy.
+6. [Let the pet age](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/25) — show progression.
+7. [Express its feelings](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/26) — show context-sensitive feedback across actions.
 
 Approved additional features may be appended in an order agreed with the maintainer. **Do not confuse this list with the order in which developers need to implement dependencies.**
 
 ## MoSCoW prioritization and justification
 
 
-The table below is a **recommended reprioritization for team/maintainer discussion**. The currently recorded issue classifications are shown above and should remain the authoritative scope until changes are agreed and reflected in GitLab.
+The table below proposes MoSCoW classifications for team/maintainer discussion. Actual GitLab issue priorities remain authoritative until agreed changes are recorded there.
 
 | Feature | Suggested MoSCoW | Comparative justification |
 | --- | --- | --- |
@@ -99,13 +100,13 @@ Team members should report their IDE, IDE version, operating system, Python vers
 ## Project Issues
 
 ### Core Features
-- [Give the pet a name](../../issues/20)
-- [Feed the pet](../../issues/21)
-- [Play with the pet](../../issues/22)
-- [Show current state of the pet](../../issues/23)
-- [Let the pet sleep](../../issues/24)
-- [Let the pet age](../../issues/25)
-- [Let the pet express its feelings through messages](../../issues/26)
+- [Give the pet a name](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/20)
+- [Feed the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/21)
+- [Play with the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/22)
+- [Show current state of the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/23)
+- [Let the pet sleep](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/24)
+- [Let the pet age](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/25)
+- [Let the pet express its feelings through messages](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/26)
 
 ## Project Structure
 
@@ -119,7 +120,7 @@ The project is organized into separate directories to make development easier an
 - `docs/user/` – Contains user guides and instructions for playing the game.
 - `docs/dev/src/` – Contains the source code documentation after creating a feature by the developer
 - `docs/dev/tests/` – Contains the test code documentation after testing the respective source code and results by the testers
-- `resources/` – Stores game resources, including ASCII art and other visual elements.
+- `resources/` – Reserved for future ASCII art and other optional resources (not present in the current repository).
 
 ### Why This Structure?
 
@@ -263,7 +264,7 @@ A zero exit status and a passing pytest summary indicate the tests run successfu
 ### Syntax check
 
 ```bash
-python -m py_compile src/aging.py src/game.py src/tamagotchi_status.py
+python -m py_compile src/aging.py src/game.py src/tamagotchi_status.py src/care.py src/play.py src/feelings.py src/naming.py
 ```
 
 ## Team roles and responsibilities
@@ -271,38 +272,29 @@ python -m py_compile src/aging.py src/game.py src/tamagotchi_status.py
 
 | Member | Primary responsibility | Secondary responsibility | Responsibility issue |
 | --- | --- | --- | --- |
-| **Nandan Hanumanthappa Veena** | Aging, status, shared simulation coordination | Source documentation, integration assistance | [#38](../../issues/38) |
-| **Antu Das** | Play interactions and emotional feedback | Feature planning and acceptance criteria | [#39](../../issues/39) |
-| **Telman Hashizade** | Feeding, sleeping, care-action integration | Debugging and technical coordination | [#40](../../issues/40) |
-| **Chao Zhiyu** | CLI experience and pet naming | User documentation and usability checks | [#41](../../issues/41) |
+| **Nandan Hanumanthappa Veena** | Aging, status, shared simulation coordination | Source documentation, integration assistance | [#38](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/38) |
+| **Antu Das** | Play interactions and emotional feedback | Feature planning and acceptance criteria | [#39](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/39) |
+| **Telman Hashizade** | Feeding, sleeping, care-action integration | Debugging and technical coordination | [#40](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/40) |
+| **Chao Zhiyu** | CLI experience and pet naming | User documentation and usability checks | [#41](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/41) |
 
 
 ## Current Development Status
 
-The application is under active development.
-
-The current reviewed CLI provides commands for viewing
-the pet's condition, accessing help, advancing simulation
-time manually, and exiting the application.
-
-Other planned features are tracked through GitLab issues
-and will be integrated after implementation and testing.
+All seven originally planned features are integrated in the CLI and covered by automated tests. Final issue closure and the expanded feelings scope remain subject to maintainer review.
 
 ### Development Progress
 
 | Feature | Current status |
 |---|---|
-| Display pet status | Implemented; acceptance verification pending |
-| Manual aging through simulation ticks | Implemented; acceptance verification pending |
-| Automatic real-time aging | Not yet implemented or verified |
-| Play with the pet | Integration pending |
-| Feed the pet | Integration pending |
-| Let the pet sleep | Integration pending |
-| Give the pet a name | Integration pending |
-| Express feelings | Integration pending |
+| Show pet status (#23) | Integrated and tested |
+| Let pet age (#25) | Integrated and tested |
+| Play with pet (#22) | Integrated and tested |
+| Feed pet (#21) | Integrated and tested |
+| Sleep (#24) | Integrated and tested |
+| Name pet (#20) | Integrated and tested |
+| Express feelings (#26) | Integrated and tested; scope approval pending |
 
-The status of each feature will be updated after testing,
-integration, and the required maintainer review.
+The latest uploaded snapshot passed 107 tests; rerun pytest locally and confirm GitLab CI before merging. One tick is 10 seconds, and 24 ticks equal one in-game day. The CLI catches up elapsed time when another command is submitted; `wait` advances ticks manually. Pet needs do not yet decay automatically over time. Other proposed features remain outside this release.
 
 ## Documentation
 
@@ -330,7 +322,7 @@ The game must use **one coherent source of truth** for name, age, stage, hunger,
 | Rename *(proposed)* | Reuse the original naming validation. |
 | Vet *(proposed)* | Depends on health changes, maximum values, and death rules. |
 
-**Open design decision:** The team must agree whether time should pass automatically while the program is open and/or while the game is closed. The currently reviewed version is manually tick-driven; the aging issue describes progression without player input. Resolve this gap in the relevant GitLab issues before claiming complete aging behavior.
+**Time behavior:** The CLI catches up real elapsed ticks when the next command is submitted and supports manual `wait` ticks. Time does not progress across closed sessions or refresh the terminal while idle. The separate needs-progression proposal remains pending approval.
 
 ## Contribution and maintenance guidelines
 
@@ -351,4 +343,3 @@ git push
 ```
 
 Use your normal feature branch and merge request where the team's GitLab workflow requires it.
-
