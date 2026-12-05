@@ -13,6 +13,7 @@ from src.care import SLEEP_TICKS, advance_sleep, feed, start_sleep
 from src.feelings import express_feelings
 from src.naming import prompt_for_pet
 from src.play import play
+from src.persistence import load_game, save_game
 from src.tamagotchi_status import Pet, format_status
 
 TICK_SECONDS = 10.0
@@ -25,6 +26,8 @@ GAME_HELP = (
     "  sleep   - start sleeping; use wait or elapsed time to recover energy\n"
     "  feelings - hear what the pet needs\n"
     f"  wait [n] - advance n ticks (default 1); {TICKS_PER_DAY} ticks make one day\n"
+    "  save    - save the current pet\n"
+    "  load    - restore the saved pet\n"
     "  help    - show this message\n"
     "  quit    - exit the game"
 )
@@ -87,6 +90,21 @@ class GameSession:
             return "\n".join(events) if events else "Time passes."
         if len(parts) > 1:
             return f"Unknown command '{raw.strip()}'. Type 'help' to see available commands."
+        if action == "save":
+            try:
+                save_game(self.pet, self.clock, self.sleep_remaining)
+            except (OSError, ValueError) as exc:
+                return f"Could not save game: {exc}"
+            return "Game saved."
+        if action == "load":
+            try:
+                pet, clock, remaining = load_game()
+            except FileNotFoundError:
+                return "No saved game found."
+            except (OSError, ValueError, RecursionError) as exc:
+                return f"Could not load game: {exc}"
+            self.pet, self.clock, self.sleep_remaining = pet, clock, remaining
+            return f"Game loaded. Welcome back, {pet.name}!"
         if action == "help":
             return GAME_HELP
         if action == "status":
@@ -146,7 +164,12 @@ def main() -> None:
         if raw.strip().lower() in ("quit", "exit"):
             print("Goodbye!")
             break
+        previous_pet = session.pet
         response = session.command(raw)
+        if session.pet is not previous_pet:
+            # A restored or replaced pet starts with a fresh wall-time baseline.
+            partial_seconds = 0.0
+            last_time = time.monotonic()
         if response:
             print(response)
 
