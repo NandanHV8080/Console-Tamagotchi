@@ -1,10 +1,12 @@
-# Play with Your Pet — Issue #22
+# Play with your pet — #22
 
-Enter `play` while your pet is alive, awake and has at least 15 energy. A successful play action increases happiness by 20, decreases boredom by 20, and consumes 15 energy. Stats remain between 0 and 100.
+[User Guide](../index.md) · [Quick start](../quick-start.md)
+
+Check that the pet is alive, awake and has at least 15 energy. Enter `play` and then `status`.
 
 ```text
 > play
 That was fun! I feel happier.
 ```
 
-Try `status` before and after playing to see the change. The game explains when playing is unavailable because the pet is sleeping, too tired, or dead. See [Feelings](feelings.md) to understand the pet's overall condition.
+A successful play reduces energy by 15, increases happiness by up to 20 and reduces boredom by up to 20. The values stay within 0–100. If happiness is already 100, it stays at 100; energy is still spent. If play is blocked, rest the pet first. See [Sleep](sleep.md).

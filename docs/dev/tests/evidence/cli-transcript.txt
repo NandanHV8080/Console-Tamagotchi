@@ -1,0 +1,89 @@
+=== Run 1 ===
+Inputs:
+Mochi
+status
+feed
+play
+sleep
+wait 3
+feelings
+wait 24
+status
+save
+quit
+
+Actual stdout:
+Name your pet (1-15 characters): Welcome! Mochi is waiting for you. Type 'help' for commands.
+> Name: Mochi
+Stage: Egg | Age: 0 days
+Hunger: 50/100
+Happiness: 50/100
+Energy: 50/100
+Health: 100/100
+Mood: Happy
+> Yum! Thank you! I feel much better.
+> That was fun! I feel happier.
+> I'm sleepy. Time for a nap!
+> I feel refreshed! I'm ready to play.
+> I'm feeling happy and full of life!
+> Mochi has grown into a baby!
+> Name: Mochi
+Stage: Baby | Age: 1 day
+Hunger: 25/100
+Happiness: 70/100
+Energy: 95/100
+Health: 100/100
+Mood: Happy
+> Game saved.
+> Goodbye!
+
+=== Run 2 ===
+Inputs:
+Other
+load
+status
+help
+rename Biscuit
+heal
+clean
+bathe
+minigame
+wait 1
+status
+quit
+
+Actual stdout:
+Name your pet (1-15 characters): Welcome! Other is waiting for you. Type 'help' for commands.
+> Game loaded. Welcome back, Mochi!
+> Name: Mochi
+Stage: Baby | Age: 1 day
+Hunger: 25/100
+Happiness: 70/100
+Energy: 95/100
+Health: 100/100
+Mood: Happy
+> Available commands:
+  status  - show the current pet state
+  feed    - reduce hunger
+  play    - improve happiness at an energy cost
+  sleep   - start sleeping; use wait or elapsed time to recover energy
+  feelings - hear what the pet needs
+  wait [n] - advance n ticks (default 1); 24 ticks make one day
+  save    - save the current pet
+  load    - restore the saved pet
+  help    - show this message
+  quit    - exit the game
+> Unknown command 'rename Biscuit'. Type 'help' to see available commands.
+> Unknown command 'heal'. Type 'help' to see available commands.
+> Unknown command 'clean'. Type 'help' to see available commands.
+> Unknown command 'bathe'. Type 'help' to see available commands.
+> Unknown command 'minigame'. Type 'help' to see available commands.
+> Time passes.
+> Name: Mochi
+Stage: Baby | Age: 1 day
+Hunger: 25/100
+Happiness: 70/100
+Energy: 95/100
+Health: 100/100
+Mood: Happy
+> Goodbye!

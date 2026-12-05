@@ -1,23 +1,9 @@
-# Playing and Emotional Feedback — `src/play.py`, `src/feelings.py`
+# Play and feelings — src/play.py and src/feelings.py
 
-**Maintainer:** Antu. **Issues:** #22 play, #26 feelings (expanded scope awaiting maintainer agreement).
+[Developer Guide](../index.md) · [Test report](../tests/test-results.md)
 
-## `play(pet: Pet) -> str`
+`play(pet)` requires a living, awake pet with energy at least 15. It spends 15 energy, adds up to 20 happiness, and reduces boredom by up to 20. Death, sleep or insufficient energy are non-mutating guards. The existing message is returned even at maximum happiness; see the [bug notes](../tests/bug-fixes.md).
 
-Requires a living, awake pet with at least 15 energy. On success, energy decreases by **15**, happiness increases by **20** (maximum 100), and boredom decreases by **20** (minimum zero). Returns an action-success message. On death, sleep, or insufficient energy, returns a clear explanation without changing the pet.
+`express_feelings(pet)` is read-only. Death, sleep and health below 40 take priority; hunger ≥70, energy <30, boredom ≥70 and happiness <30 are combined. Otherwise happiness ≥50 produces positive feedback, and lower values produce neutral feedback. This differs from an action-success message because it reflects current combined needs.
 
-The constants `PLAY_ENERGY_COST`, `PLAY_HAPPINESS_GAIN`, and `PLAY_BOREDOM_REDUCTION` are centralized in `src/play.py`.
-
-## `express_feelings(pet: Pet) -> str`
-
-This function **never changes the pet**. It reports death or sleeping first, then prioritizes sickness (health below 40). Otherwise it combines active needs using hunger at least 70, energy below 30, boredom at least 70, and happiness below 30. When no need is urgent, it returns a positive or neutral statement according to happiness.
-
-The feature differs from a simple `play` or `feed` success message: it interprets the **current combination of needs**, even when no care action occurred. The professor's previously raised overlap concern should be resolved before describing this expanded scope as accepted.
-
-## Integration and tests
-
-`GameSession.command('play')` calls `play`; `feelings` or `feel` calls `express_feelings`. `tests/test_play.py` verifies state changes and unavailable actions; `tests/test_feelings.py` verifies state-dependent messages and non-mutation; `tests/test_integration.py` verifies command routing.
-
-## Source documentation evidence
-
-After the source is merged, add actual GitLab commit-specific permalinks to the `play` and `express_feelings` docstrings and to a meaningful design comment. Do not invent links.
+[Play source](../../../src/play.py) · [Feelings source](../../../src/feelings.py) · [Play tests](../../../tests/test_play.py) · [Feelings tests](../../../tests/test_feelings.py)

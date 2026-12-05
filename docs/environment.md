@@ -71,7 +71,7 @@ VS Code supports Python interpreter selection and virtual environments.
 Recommended practice:
 - Use a Python virtual environment (`venv`) for project dependencies.
 - Select the correct Python interpreter in VS Code.
-- Keep project dependencies documented in `requirements.txt`, if applicable.
+- Install test dependencies from `requirements.txt` using `python -m pip install -r requirements.txt`.
 - Avoid committing virtual environment folders to Git.
 
 Official documentation: https://code.visualstudio.com/docs/python/environments
@@ -122,19 +122,21 @@ Other alternatives include:
 
 ## 10. Compatibility Verification
 
-Each team member should verify the following:
+Each team member should verify the following on their own machine and record the results in the linked GitLab issue. These are checklist items, not a claim that every machine has been tested.
 
-- [✔️] VS Code is installed and working.
-- [✔️] Python interpreter is detected.
-- [✔️] Python syntax highlighting works.
-- [✔️] Python debugging works.
-- [✔️] Git integration works.
-- [✔️] Integrated terminal works.
-- [✔️] The project runs successfully.
-- [✔️] The fallback editor is available.
+- [ ] VS Code is installed and working.
+- [ ] Python interpreter is detected.
+- [ ] Python syntax highlighting works.
+- [ ] Python debugging works.
+- [ ] Git integration works.
+- [ ] Integrated terminal works.
+- [ ] The project runs successfully.
+- [ ] The fallback editor is available.
 
 Any compatibility problems or operating-system-specific workarounds should be reported to the team.
 
 ---
 
-**Recommendation:** Use Visual Studio Code, Python 3.10.x and Git as the common development environment for the Console Tamagotchi project.
+**Recommendation:** Use Visual Studio Code, Python 3.12.x and Git as the common development environment for the Console Tamagotchi project.
+
+For actual project commands, see [Setup Guide](setup.md).

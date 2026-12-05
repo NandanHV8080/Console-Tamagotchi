@@ -1,12 +1,12 @@
-# Hear Your Pet's Feelings — Issue #26
+# Hear how the pet feels — #26
 
-Enter `feelings` or `feel` to hear a first-person message based on the current pet state. This is a read-only action: it does not change needs or time.
+[User Guide](../index.md) · [Quick start](../quick-start.md)
 
-The message considers whether the pet is dead, sleeping, sick, hungry, tired, bored, sad, or happy. Multiple needs can appear together, so the answer may change after feeding, playing or sleeping.
+Type `feelings` (or `feel`) after checking status. For a healthy, happy and awake pet without urgent needs, the response can be:
 
 ```text
 > feelings
 I'm feeling happy and full of life!
 ```
 
-That example assumes a healthy and happy pet. The exact message depends on the current stats. The expanded context-aware scope requires maintainer agreement; basic action-success messages belong to their own care features.
+The response describes current needs without changing them. Death, sleep and sickness take priority; otherwise hunger, tiredness, boredom and sadness can appear together. Feed, play or rest the pet and ask again to compare feedback.

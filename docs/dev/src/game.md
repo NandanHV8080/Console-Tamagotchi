@@ -1,42 +1,21 @@
-# Integrated CLI — `src/game.py`
+# CLI coordinator — src/game.py
 
-**Maintainer:** Nandan (integration). **Related original features:** issues #20–#26.
+[Developer Guide](../index.md) · [Test report](../tests/test-results.md)
 
-## Purpose
+The entry point is `python -m src.game`. `main()` handles input/output and elapsed time with `time.monotonic()`, carrying fractional seconds forward. `TICK_SECONDS = 10.0`; `AgingClock` defaults to 24 ticks per day.
 
-`game.py` provides the executable application (`python -m src.game`). It owns the terminal interaction and coordinates feature modules using the same `Pet` state object. It does not reimplement feeding, playing, naming, or emotions.
-
-## Main interfaces
-
-| Interface | Responsibility |
+| Interface | Contract |
 | --- | --- |
-| `GameSession(pet, clock, sleep_remaining=0)` | Holds the shared Pet, aging clock, and ongoing nap countdown. |
-| `GameSession.command(raw) -> str` | Parses commands and returns output without printing. |
-| `GameSession.advance(ticks) -> list[str]` | Advances aging and sleep recovery; returns stage-change or wake messages. |
-| `handle_game_command(pet, clock, raw) -> str` | Legacy wrapper; does not preserve sleep duration across separate calls. |
-| `main()` | Prompts for a name, enters the CLI, advances elapsed time before command dispatch, prints output, handles exit. |
+| `GameSession(pet, clock, sleep_remaining=0)` | Owns one shared pet and its simulation progress. |
+| `command(raw)` | Parses one command, returns response text. |
+| `advance(ticks)` | Processes elapsed simulation time and returns event messages. Negative ticks raise `ValueError`. |
+| `handle_game_command(pet, clock, raw)` | Legacy wrapper; does not preserve the sleep countdown between calls. |
+| `main()` | Input loop, initial pet, clock catch-up, exit. |
 
-## Commands and delegated behavior
+## Command delegation
 
-| Command | Implementation |
-| --- | --- |
-| `status` | `format_status` in `tamagotchi_status.py` |
-| `feed` | `feed` in `care.py` |
-| `play` | `play` in `play.py` |
-| `sleep` | `start_sleep` and saved countdown from `care.py` |
-| `feelings` / `feel` | `express_feelings` in `feelings.py` |
-| `wait [n]` | `GameSession.advance`; defaults to one positive tick |
-| `help` | `GAME_HELP` |
-| `quit` / `exit` | Handled by `main()` |
+`status` → `format_status`; `feed` → `feed`; `play` → `play`; `sleep` → `start_sleep` / `advance_sleep`; `feelings` / `feel` → `express_feelings`; `wait [n]` → `advance`; `save` / `load` → persistence. `quit` / `exit` are handled by the outer loop. The load path replaces the pet, clock and sleep countdown only on success and resets the wall-time baseline.
 
-## Timing decisions
+Additional interfaces for the final CLI are `choose_breed` / `create_breed_pet`, `rename_pet`, `heal`, `clean` / `bathe`, and `minigames.begin` / `respond`. Breed rates and hygiene belong in the time coordinator; restart and additional aliases belong in the CLI. See [integration checks](../architecture.md) for the remaining verification. Do not use the legacy wrapper for ongoing sleep.
 
-`TICK_SECONDS = 10.0`; `TICKS_PER_DAY = 24`. The CLI measures time using `time.monotonic()` and carries fractional seconds forward. When input arrives, it applies completed ticks **before** interpreting that input. This preserves the read-only contract of `format_status` and avoids threads. `wait` can add ticks explicitly for demos/tests. No spontaneous output occurs during an idle input prompt.
-
-## Tests and review
-
-`tests/test_game.py` verifies the previous command contract; `tests/test_integration.py` exercises the combined care loop. Run these with the full suite, especially after modifying command names, sleep countdown ownership, or age progression.
-
-## Limitations
-
-No automatic hunger/mood/energy decay; no persistence or restart. The legacy `handle_game_command` wrapper is not suitable for maintaining sleep countdown between calls; use `GameSession` for integrated gameplay.
+[Source](../../../src/game.py) · [Command tests](../../../tests/test_game.py) · [Integration tests](../../../tests/test_integration.py)

@@ -1,14 +1,14 @@
-# Let Your Pet Sleep — Issue #24
+# Let the pet sleep — #24
 
-Enter `sleep` when your pet is alive, awake, and has energy below 100. It begins a nap without instantly restoring energy.
+[User Guide](../index.md) · [Quick start](../quick-start.md)
+
+Enter `sleep` when the pet is alive, awake and not fully rested. Enter `wait 3` to advance a normal nap.
 
 ```text
 > sleep
 I'm sleepy. Time for a nap!
-> play
-Mochi is sleeping and cannot play.
 > wait 3
 I feel refreshed! I'm ready to play.
 ```
 
-A normal nap lasts up to three ticks; energy increases by 20 per tick, at most 100. The pet can wake earlier when its energy reaches 100. Feeding and playing are unavailable during sleep. If it is already sleeping, fully rested or dead, the game explains why sleep cannot start.
+Sleep recovers up to 20 energy per tick, with a maximum of 100. A nap lasts at most three ticks and can end earlier at full energy. Feeding and playing are blocked while asleep. If the pet is already fully rested or sleeping, another nap is unnecessary. Use `status` or `feelings` to inspect the pet.

@@ -1,21 +1,12 @@
-# #35 — Rename the pet
+# Rename the pet — #35
 
-## Why use it?
+[User Guide](../index.md) · [Quick start](../quick-start.md)
 
-Rename a living pet using 1–15 letters, digits, spaces or hyphens. Invalid or blank names leave the pet unchanged. The new name appears in subsequent messages and status.
-
-## How to use
-
-1. Start the game using `python -m src.game`.
-2. Enter your pet name and choose a breed.
-3. Type `rename Biscuit` when prompted.
-4. Observe the response and use `status` to check the updated values.
-
-Example output:
+Change a living pet's name without resetting its progress. Enter a valid new name after `rename`, then check `status`.
 
 ```text
 > rename Biscuit
 Your pet is now called Biscuit.
 ```
 
-Invalid commands display a message rather than crashing. Commands that require a living pet cannot be used after death.
+The same 1–15 character rule as [initial naming](naming.md) applies. Blank, long or invalid names leave the pet unchanged. Use `save` if you want to keep the updated name across sessions. A dead pet cannot be renamed.

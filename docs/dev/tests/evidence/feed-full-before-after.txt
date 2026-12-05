@@ -1,0 +1,123 @@
+=== Before fix (archived repository); pet Mochi ===
+Input (one per line):
+Mochi
+feed
+feed
+status
+feed
+status
+quit
+
+Actual stdout:
+Name your pet (1-15 characters): Welcome! Mochi is waiting for you. Type 'help' for commands.
+> Yum! Thank you! I feel much better.
+> Yum! Thank you! I feel much better.
+> Name: Mochi
+Stage: Egg | Age: 0 days
+Hunger: 0/100
+Happiness: 50/100
+Energy: 50/100
+Health: 100/100
+Mood: Happy
+> Yum! Thank you! I feel much better.
+> Name: Mochi
+Stage: Egg | Age: 0 days
+Hunger: 0/100
+Happiness: 50/100
+Energy: 50/100
+Health: 100/100
+Mood: Happy
+> Goodbye!
+
+=== Before fix (archived repository); pet Biscuit ===
+Input (one per line):
+Biscuit
+feed
+feed
+status
+feed
+status
+quit
+
+Actual stdout:
+Name your pet (1-15 characters): Welcome! Biscuit is waiting for you. Type 'help' for commands.
+> Yum! Thank you! I feel much better.
+> Yum! Thank you! I feel much better.
+> Name: Biscuit
+Stage: Egg | Age: 0 days
+Hunger: 0/100
+Happiness: 50/100
+Energy: 50/100
+Health: 100/100
+Mood: Happy
+> Yum! Thank you! I feel much better.
+> Name: Biscuit
+Stage: Egg | Age: 0 days
+Hunger: 0/100
+Happiness: 50/100
+Energy: 50/100
+Health: 100/100
+Mood: Happy
+> Goodbye!
+
+=== After fix (combined modules); pet Mochi ===
+Input (one per line):
+Mochi
+feed
+feed
+status
+feed
+status
+quit
+
+Actual stdout:
+Name your pet (1-15 characters): Welcome! Mochi is waiting for you. Type 'help' for commands.
+> Yum! Thank you! I feel much better.
+> Yum! Thank you! I feel much better.
+> Name: Mochi
+Stage: Egg | Age: 0 days
+Hunger: 0/100
+Happiness: 50/100
+Energy: 50/100
+Health: 100/100
+Mood: Happy
+> I'm already full!
+> Name: Mochi
+Stage: Egg | Age: 0 days
+Hunger: 0/100
+Happiness: 50/100
+Energy: 50/100
+Health: 100/100
+Mood: Happy
+> Goodbye!
+
+=== After fix (combined modules); pet Biscuit ===
+Input (one per line):
+Biscuit
+feed
+feed
+status
+feed
+status
+quit
+
+Actual stdout:
+Name your pet (1-15 characters): Welcome! Biscuit is waiting for you. Type 'help' for commands.
+> Yum! Thank you! I feel much better.
+> Yum! Thank you! I feel much better.
+> Name: Biscuit
+Stage: Egg | Age: 0 days
+Hunger: 0/100
+Happiness: 50/100
+Energy: 50/100
+Health: 100/100
+Mood: Happy
+> I'm already full!
+> Name: Biscuit
+Stage: Egg | Age: 0 days
+Hunger: 0/100
+Happiness: 50/100
+Energy: 50/100
+Health: 100/100
+Mood: Happy
+> Goodbye!

@@ -47,8 +47,10 @@ The pet's state.
 | `health` | `int` | `100` | 0 to 100. At 0 the pet is dead. |
 | `boredom` | `int` | `50` | Boredom level, from 0 to 100. |
 | `sleeping` | `bool` | `False` | Whether the pet is currently sleeping. |
+| `breed` | `str` | `""` | Chosen breed; blank denotes a legacy pet. |
+| `cleanliness` | `int` | `100` | 0 to 100, higher is cleaner. |
 
-- Numeric stats, including boredom, are clamped into `0..100` when the object is created (`150` becomes `100`, `-10` becomes `0`).
+- Numeric stats, including boredom and cleanliness, are clamped into `0..100` when the object is created (`150` becomes `100`, `-10` becomes `0`).
 - `Pet.is_alive` (property, `bool`): `True` while `health > 0`.
 
 ### `describe_mood(pet: Pet) -> str`
@@ -57,14 +59,15 @@ Returns a short mood or condition summary that always matches the stats. Rules a
 
 1. Pet is dead: `"Dead"`.
 2. `health < SICK_BELOW`: `"Sick"`.
-3. Otherwise collect problems: hungry (`hunger >= HUNGRY_AT_OR_ABOVE`), tired (`energy < LOW_BELOW`), sad (`happiness < LOW_BELOW`). If there are any, return them joined in natural language, for example `"Hungry"`, `"Hungry and tired"` or `"Hungry, tired and sad"`.
-4. No problems: `"Happy"` if `happiness >= HAPPY_AT_OR_ABOVE`, otherwise `"Okay"`.
+3. If cleanliness is below 20: `"Dirty"`.
+4. Otherwise collect problems: hungry (`hunger >= HUNGRY_AT_OR_ABOVE`), tired (`energy < LOW_BELOW`), sad (`happiness < LOW_BELOW`). If there are any, return them joined in natural language, for example `"Hungry"`, `"Hungry and tired"` or `"Hungry, tired and sad"`.
+5. No problems: `"Happy"` if `happiness >= HAPPY_AT_OR_ABOVE`, otherwise `"Okay"`.
 
 ### `format_status(pet: Pet) -> str`
 
 Builds the multi-line text for the `status` command.
 
-- **Living pet:** name, stage and age, the four stats as `value/100`, and the mood.
+- **Living pet:** name, stage and age, the four core stats as `value/100`, breed if nonblank, cleanliness if breed is present or cleanliness is not 100, and mood.
 - **Dead pet:** the name and a "has died" line with the age reached. Normal stats are not shown.
 - Age is written as `1 day` or `N days`.
 - Does not modify `pet`.
@@ -117,3 +120,6 @@ Mood: Happy
 
 - `Pet` defaults to `Stage.BABY` at age 0. For aging to start from the beginning, create the pet with `stage=Stage.EGG` (as `game.py` does).
 - `handle_command` does not know about `wait`; use `handle_game_command` from `game.py` for the full command set.
+
+
+[Developer Guide](../index.md) · [Source](../../../src/tamagotchi_status.py) · [Tests](../../../tests/test_tamagotchi_status.py)

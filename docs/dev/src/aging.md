@@ -98,7 +98,7 @@ restore_aging(new_pet, new_clock, data)
 ## Design notes
 
 - **A tick clock instead of wall-clock time** keeps aging deterministic and easy to test: tests can advance a year of game time instantly. The real game loop only has to call `tick()` regularly.
-- **The stage is derived from the age**, never stored independently. A saved pet can therefore never end up in a stage that contradicts its age, even if the thresholds are changed between versions.
+- **The stage is derived from the age** by `restore_aging`. The full persistence format stores a stage field and validates its Enum value separately. The aging-only restore helper therefore recalculates stage from age.
 - **Validation happens before any change** in `restore_aging`, so corrupt save data cannot leave the pet half-updated.
 - **Thresholds live in constants** so the aging curve can be tuned without changing logic.
 
@@ -107,3 +107,6 @@ restore_aging(new_pet, new_clock, data)
 - Aging only changes age and stage. Stage-specific behaviour (such as different ASCII art or faster hunger for babies) is out of scope for this version.
 - Nothing in this module calls `tick()` automatically. The caller (the game loop) decides what drives time; `game.py` uses the `wait` command for this.
 
+
+
+[Developer Guide](../index.md) · [Source](../../../src/aging.py) · [Tests](../../../tests/test_aging.py)
