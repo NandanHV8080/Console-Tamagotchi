@@ -59,9 +59,13 @@ def _decode(model, data, required):
             raise ValueError("Invalid pet name.")
         if values["age_days"] < 0:
             raise ValueError("Invalid pet age.")
-        for key in ("hunger", "happiness", "energy", "health", "boredom"):
-            if not STAT_MIN <= values[key] <= STAT_MAX:
+        for key in ("hunger", "happiness", "energy", "health", "boredom", "cleanliness"):
+            if key in values and not STAT_MIN <= values[key] <= STAT_MAX:
                 raise ValueError(f"Invalid {key}.")
+        if "breed" in values:
+            from src.breeds import BREEDS_BY_NAME
+            if values["breed"] and values["breed"] not in BREEDS_BY_NAME:
+                raise ValueError("Invalid breed.")
     try:
         return model(**values)
     except TypeError as exc:
