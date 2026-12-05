@@ -9,6 +9,8 @@ Attributes:
     sleeping: Whether the pet is currently sleeping.
     boredom: Boredom level from 0 to 100;
         larger values indicate greater boredom.
+    breed: Selected breed name, or blank for legacy pets.
+    cleanliness: Hygiene level from 0 to 100; larger is cleaner.
 """
 
 from dataclasses import dataclass
@@ -64,9 +66,12 @@ class Pet:
     health: int = 100
     sleeping: bool = False
     boredom: int = 50
+    breed: str = ""
+    cleanliness: int = 100
 
     def __post_init__(self) -> None:
         """Normalize initial stat values to the supported range."""
+        self.cleanliness = _clamp(self.cleanliness)
         self.boredom = _clamp(self.boredom)
         self.hunger = _clamp(self.hunger)
         self.happiness = _clamp(self.happiness)
@@ -101,6 +106,9 @@ def describe_mood(pet: Pet) -> str:
     # Sickness has priority over ordinary discomfort to avoid conflicting labels.
     if pet.health < SICK_BELOW:
         return "Sick"
+
+    if pet.cleanliness < 20:
+        return "Dirty"
 
     problems: list[str] = []
     if pet.hunger >= HUNGRY_AT_OR_ABOVE:
@@ -145,7 +153,10 @@ def format_status(pet: Pet) -> str:
         f"Happiness: {pet.happiness}/{STAT_MAX}\n"
         f"Energy: {pet.energy}/{STAT_MAX}\n"
         f"Health: {pet.health}/{STAT_MAX}\n"
-        f"Mood: {describe_mood(pet)}"
+        + (f"Breed: {pet.breed}\n" if pet.breed else "")
+        + (f"Cleanliness: {pet.cleanliness}/{STAT_MAX}\n"
+           if pet.breed or pet.cleanliness != 100 else "")
+        + f"Mood: {describe_mood(pet)}"
     )
 
 
