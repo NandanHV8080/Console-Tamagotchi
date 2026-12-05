@@ -39,30 +39,15 @@ The order below is the proposed demonstration sequence;
 4. [Feed the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/21) — demonstrate care.
 5. [Let the pet sleep](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/24) — recover energy.
 6. [Let the pet age](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/25) — show progression.
-7. [Express its feelings](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/26) — show context-sensitive feedback across actions.
-
-Approved additional features may be appended in an order agreed with the maintainer. **Do not confuse this list with the order in which developers need to implement dependencies.**
-
-## MoSCoW prioritization and justification
-
-
-The table below proposes MoSCoW classifications for team/maintainer discussion. Actual GitLab issue priorities remain authoritative until agreed changes are recorded there.
-
-| Feature | Suggested MoSCoW | Comparative justification |
-| --- | --- | --- |
-| Show current state | **Must Have** | Players cannot make informed care decisions without feedback on the pet's condition. |
-| Play with the pet | **Must Have** | Provides an essential interactive loop and visible changes to happiness and energy. |
-| Feed the pet | **Must Have** | Hunger is central to pet care; without feeding, players cannot address that need. |
-| Let the pet age | **Should Have** | Adds development over time, but an early interaction prototype can work without multiple life stages. |
-| Let the pet sleep | **Should Have** | Deepens energy management, after basic care interactions are demonstrated. |
-| Give the pet a name | **Should Have** | Personalization matters, but a default name supports an initial playable prototype. |
-| Express its feelings | **Could Have** | Adds personality, but must provide value beyond the messages already included in feeding/play/sleep issues. |
-| Game over and new pet *(pending approval)* | **Should Have** | Completes the life cycle, once health/death behavior is well defined. |
-| Save/load *(pending approval)* | **Should Have** | Supports ongoing play across sessions, after a stable pet state exists. |
-| Choose pet type *(pending approval)* | **Could Have** | Adds variety after a single complete pet-care experience works. |
-| Rename *(pending approval)* | **Could Have** | Convenient, but less essential than choosing the initial name. |
-| Vet *(pending approval)* | **Could Have** | Useful only when health degradation and death are meaningfully modeled. |
-
+7. [Let the pet's needs change over time](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/42) — show ongoing consequences as time passes.
+8. [Express its feelings](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/26) — show context-sensitive feedback across actions.
+9. [Clean and bathe the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/47) — add a new care need.
+10. [Interactive minigames](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/48) — add active, game-based interaction.
+11. [Choose the pet type](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/33) — add variety with breeds that have their own needs.
+12. [Rename the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/35) — change the pet's name later.
+13. [Take the pet to the vet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/36) — restore the pet's health.
+14. [Game over and start a new pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/37) — show the consequences of neglect and restart.
+15. [Save and load the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/34) — continue the same pet across sessions.
 
 ## Development Environment
 
@@ -101,12 +86,21 @@ Team members should report their IDE, IDE version, operating system, Python vers
 
 ### Core Features
 - [Give the pet a name](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/20)
-- [Feed the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/21)
+- [Show current state](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/23)
 - [Play with the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/22)
-- [Show current state of the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/23)
+- [Feed the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/21)
 - [Let the pet sleep](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/24)
 - [Let the pet age](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/25)
-- [Let the pet express its feelings through messages](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/26)
+- [Let the pet's needs change over time](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/42)
+- [Express its feelings](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/26)
+- [Clean and bathe the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/47)
+- [Interactive minigames](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/48)
+- [Choose the pet type](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/33)
+- [Rename the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/35)
+- [Take the pet to the vet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/36)
+- [Game over and start a new pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/37)
+- [Save and load the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/34)
+
 
 ## Project Structure
 
@@ -276,25 +270,17 @@ python -m py_compile src/aging.py src/game.py src/tamagotchi_status.py src/care.
 | **Antu Das** | Play interactions and emotional feedback | Feature planning and acceptance criteria | [#39](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/39) |
 | **Telman Hashizade** | Feeding, sleeping, care-action integration | Debugging and technical coordination | [#40](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/40) |
 | **Chao Zhiyu** | CLI experience and pet naming | User documentation and usability checks | [#41](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/41) |
+| **Hamidov Alikhan** | Interactive minigames and cleaning/bathing interactions | Automated tests for the new features and integration checks with the shared pet state | [#49](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/49) |
+
 
 
 ## Current Development Status
 
-All seven originally planned features are integrated in the CLI and covered by automated tests. Final issue closure and the expanded feelings scope remain subject to maintainer review.
+Seven of the fifteen features are integrated in the CLI and covered by automated tests. The other eight have been approved and are planned, but are not yet implemented. Final issue closure remains subject to maintainer review.
 
 ### Development Progress
 
-| Feature | Current status |
-|---|---|
-| Show pet status (#23) | Integrated and tested |
-| Let pet age (#25) | Integrated and tested |
-| Play with pet (#22) | Integrated and tested |
-| Feed pet (#21) | Integrated and tested |
-| Sleep (#24) | Integrated and tested |
-| Name pet (#20) | Integrated and tested |
-| Express feelings (#26) | Integrated and tested; scope approval pending |
-
-The latest uploaded snapshot passed 107 tests; rerun pytest locally and confirm GitLab CI before merging. One tick is 10 seconds, and 24 ticks equal one in-game day. The CLI catches up elapsed time when another command is submitted; `wait` advances ticks manually. Pet needs do not yet decay automatically over time. Other proposed features remain outside this release.
+The latest uploaded snapshot passed 107 tests; rerun pytest locally and confirm GitLab CI before merging. One tick is 10 seconds, and 24 ticks equal one in-game day. The CLI catches up elapsed time when another command is submitted; `wait` advances ticks manually. Pet needs do not yet decay automatically over time; this is planned in the needs-over-time feature (#42).
 
 ## Documentation
 
@@ -305,7 +291,7 @@ The latest uploaded snapshot passed 107 tests; rerun pytest locally and confirm 
 
 ## Feature dependencies and integration
 
-The game must use **one coherent source of truth** for name, age, stage, hunger, happiness, energy, and health. Changes to shared state or command interfaces must be reviewed across feature owners.
+The game must use **one coherent source of truth** for name, age, stage, hunger, happiness, energy, health, and cleanliness. Changes to shared state or command interfaces must be reviewed across feature owners.
 
 | Feature | Important dependency or integration requirement |
 | --- | --- |
@@ -314,15 +300,18 @@ The game must use **one coherent source of truth** for name, age, stage, hunger,
 | Play | Modify happiness and energy through the shared state; block invalid actions. |
 | Feed | Reduce hunger within valid limits and update the state displayed by status. |
 | Sleep | Restore energy while preventing incompatible actions. |
+| Needs over time | Apply configurable per-tick changes to hunger, happiness, and energy through the shared state, using the agreed clock; keep values within limits and give a dead pet no further updates. |
 | Feelings | Derive reactions from actual needs and action outcomes, without contradictory messages. |
 | Naming | Validate and store one name used consistently throughout the CLI. |
-| Game over *(proposed)* | Depends on health/death rules; prevent further care and aging. |
-| Save/load *(proposed)* | Restore shared pet state and clock progress consistently. |
-| Pet type *(proposed)* | Configure initial values and per-tick needs progression. |
-| Rename *(proposed)* | Reuse the original naming validation. |
-| Vet *(proposed)* | Depends on health changes, maximum values, and death rules. |
+| Clean and bathe | Add a cleanliness value to the shared pet state and show it in status; block cleaning when already clean, bathing when energy is too low, and both for a dead pet. |
+| Interactive minigames | Modify happiness and energy through the shared state; block games when energy is too low or the pet is dead; keep random choices controllable in tests. |
+| Game over | Depends on health/death rules; prevent further care and aging. |
+| Save/load | Restore shared pet state and clock progress consistently. |
+| Choose the Pet type | Configure initial values and per-tick needs progression. |
+| Rename the pet | Reuse the original naming validation. |
+| Take the pet to Vet | Depends on health changes, maximum values, and death rules. |
 
-**Time behavior:** The CLI catches up real elapsed ticks when the next command is submitted and supports manual `wait` ticks. Time does not progress across closed sessions or refresh the terminal while idle. The separate needs-progression proposal remains pending approval.
+**Time behavior:** The CLI catches up real elapsed ticks when the next command is submitted and supports manual `wait` ticks. Time does not progress across closed sessions or refresh the terminal while idle. Changes to the pet's needs are applied per tick by the needs-over-time feature, using the same clock.
 
 ## Contribution and maintenance guidelines
 
