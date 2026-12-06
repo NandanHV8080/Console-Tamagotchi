@@ -11,4 +11,4 @@ The pet starts at day 0 as an egg. Enter `wait 24` to advance a full day, then `
 | 5–11 | Child |
 | 12 and above | Adult |
 
-A stage-change message looks like `Mochi has grown into a baby!`. One day contains 24 ticks; the reviewed clock uses 10 real seconds per tick. Time is caught up on input, not continuously redrawn in the terminal. Dead pets stop aging. Long waits can be harmful when needs progression is enabled, so care for the pet between waits.
+A stage-change message looks like `Mochi has grown into a baby!`. One day contains 24 ticks; the game processes 10 real seconds per tick. Time is caught up on input, not continuously redrawn in the terminal. Dead pets stop aging. Long waits can be harmful because needs and hygiene progress with time, so care for the pet between waits.

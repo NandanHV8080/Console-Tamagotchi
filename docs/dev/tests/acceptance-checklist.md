@@ -19,16 +19,16 @@ Run on the actual integrated game using a fresh disposable save. Execute one com
 | A11 | #48 | minigame: guessing, invalid input, three attempts; RPS; back | Correct prompts/reward/cost; cancel without action cost | Pending CLI |
 | A12 | #35 | rename Biscuit; try invalid name | Preserve case, stats unchanged; reject invalid | Pending CLI |
 | A13 | #36 | Use heal with injured, healthy, sleeping and dead pet | Health +30 capped; inappropriate visits rejected | Pending CLI |
-| A14 | #37 | Allow health to reach 0; start a new pet via offered flow | Death feedback, fresh name/breed and state | Pending CLI |
-| A15 | #34 | Save non-default breed/hygiene; quit, restore; try corrupt save | All saved fields restored; invalid file handled | Core verified; startup and final CLI pending |
-| A16 | #45 | Run help, feel, exit and each additional listed alias | Matches canonical command behavior | Core aliases available; final rerun |
+| A14 | #37 | Allow health to reach 0; enter `new`, then choose name and breed | Death feedback, fresh name/breed and state | Game-over/reset automated tests passed; interactive restart pending |
+| A15 | #34 | Save non-default breed/hygiene; quit, restore; try corrupt save | All saved fields restored; invalid file handled | Core and startup restoration covered by passing automated tests; manual run pending |
+| A16 | #45 | Run `help`, `feel`, and `exit` at the main prompt | Matches canonical command behavior | Both aliases implemented but omitted from help; manual rerun pending |
 
 ## Final run record (complete after merge)
 
 - Commit: TBD
 - OS / Python: TBD
 - Tester and execution date: TBD
-- Automated result: TBD
+- Automated baseline: 155 passed on `345de6f` (see [test report](test-results.md)); rerun on final release commit.
 - Per-scenario actual output and result: TBD (attach transcript or screenshots)
 - Outstanding defects and limitations: TBD
 

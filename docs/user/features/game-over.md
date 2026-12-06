@@ -2,8 +2,13 @@
 
 [User Guide](../index.md) · [Quick start](../quick-start.md)
 
-A pet dies when health reaches zero. `status` displays the pet's name and how long it lived; the ordinary care actions cannot revive it.
+A pet dies when health reaches zero. `status` displays its name and age reached. Ordinary care cannot revive it, and elapsed simulation time no longer changes it.
 
-To start again, follow the new-pet option offered by the game-over menu, if present. Choose a new name and breed and check `status` for fresh statistics. If no restart option appears, quit and launch the game again, choosing a new pet instead of restoring the deceased one. Do not overwrite a saved game unless you intend to replace it.
+When death occurs during gameplay, the terminal announces game over once and offers `new` or `quit`. To restart:
 
-The exact restart command or prompt must be checked against the final game loop.
+1. Enter `new` at the main prompt.
+2. Enter a valid name and choose a breed (1–5).
+3. The game prints `New pet <name> is ready!`. Enter `status` to see the new egg-stage pet at day 0 with its breed's starting needs.
+4. Use `save` only if you intend to replace your previous save.
+
+`new` is rejected while a pet is alive. If you load a deceased pet, you can still enter `new` even if the death announcement is not repeated. The new pet does not inherit the previous pet's age, needs or clock progress.

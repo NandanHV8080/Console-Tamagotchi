@@ -2,7 +2,7 @@
 
 [User Guide](index.md) · [Quick Start](quick-start.md)
 
-Start a fresh game and name your pet Mochi. Choose the balanced Chill Pug when the breed menu appears. Enter these commands one at a time and inspect the feedback.
+Start a fresh game and name your pet Mochi. Choose the balanced Chill Pug from the breed menu. Enter these commands one at a time and inspect the feedback.
 
 | Enter | Look for |
 | --- | --- |
@@ -16,4 +16,4 @@ Start a fresh game and name your pet Mochi. Choose the balanced Chill Pug when t
 | `save` | `Game saved.` |
 | `quit` | The game ends. |
 
-Start the game again. Use the startup restore choice if offered, or enter `load` at the main prompt; then `status` to check your pet. Exact numerical results depend on the breed and elapsed ticks. See [Save/load](features/save-load.md).
+Start the game again. Answer `y` to the startup restore prompt if the save exists, or enter `load` at the main prompt; then `status` to check your pet. Exact numerical results depend on the breed and elapsed ticks. See [Save/load](features/save-load.md).

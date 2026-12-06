@@ -27,10 +27,10 @@ py -3.12 -m venv .venv
 
 ## First launch
 
-1. If offered a saved game, choose whether to continue it or create a new pet.
+1. If `savegame.json` exists, answer `y` to restore it or press Enter to create a new pet. Skip steps 2–3 if restoration succeeds.
 2. Enter a name such as `Mochi` (1–15 letters, digits, spaces or hyphens).
 3. Choose a breed from the numbered menu; see [Breed selection](features/breed.md).
 4. Type `help`, then `status` to see your pet. Type each command on a separate line.
 5. Follow [First session](first-session.md). Use `save` before `quit` to keep progress.
 
-If the game only asks for a name and does not display a breed or restore menu, the running version does not yet expose those startup features. See [Troubleshooting](troubleshooting.md).
+A fresh game prompts for both name and breed. The restore prompt appears only when a save exists in the working directory. If the breed menu is missing, verify that you are running the integrated version. See [Troubleshooting](troubleshooting.md).

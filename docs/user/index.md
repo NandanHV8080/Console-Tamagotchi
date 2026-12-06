@@ -33,6 +33,7 @@ Follow the [Quick Start](quick-start.md) to install and launch the game, then us
 | `minigame` | Open the game menu. |
 | `rename Biscuit` | Rename the pet. |
 | `save` / `load` | Save or restore local progress. |
+| `new` | Create a fresh pet after game over. |
 | `help` | List commands supported by the running version. |
 | `quit` (or `exit`) | Exit the game. |
 
@@ -44,4 +45,4 @@ Follow the [Quick Start](quick-start.md) to install and launch the game, then us
 - **Breed:** a preset with distinct starting needs and progression rates.
 - **Save:** local snapshot of the pet and clock; a successful load replaces the current session.
 
-See [Troubleshooting](troubleshooting.md) for setup or gameplay problems. Exact additional shortcuts, startup restoration and game-over prompts must match the final `help` menu and running game. No pet breeding is part of the release.
+See [Troubleshooting](troubleshooting.md) for setup or gameplay problems. See [shortcuts](features/shortcuts.md) for the two supported aliases, [save/load](features/save-load.md) for startup restoration, and [game over](features/game-over.md) for restarting. No pet breeding is part of the release.
