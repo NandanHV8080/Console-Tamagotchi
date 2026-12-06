@@ -23,6 +23,8 @@ def feed(pet: Pet) -> str:
         return f"{pet.name} has died and cannot be fed."
     if pet.sleeping:
         return f"{pet.name} is asleep. Wait until it wakes up."
+    if pet.hunger == STAT_MIN:
+        return "I'm already full!"
     pet.hunger = max(STAT_MIN, pet.hunger - FEED_HUNGER_REDUCTION)
     return "Yum! Thank you! I feel much better."
 
