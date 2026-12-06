@@ -1,10 +1,12 @@
-# Feed Your Pet — Issue #21
+# Feed your pet — #21
 
-Enter `feed` to reduce hunger by 25, down to a minimum of zero. Feeding works only for a living, awake pet.
+[User Guide](../index.md) · [Quick start](../quick-start.md)
+
+Use `status` to check hunger. Enter `feed` while the pet is alive and awake. Each successful action reduces hunger by 25, never below zero.
 
 ```text
 > feed
 Yum! Thank you! I feel much better.
 ```
 
-Enter `status` before and after to compare hunger values. The command reports an appropriate restriction if the pet is sleeping or dead. Hunger does not currently increase automatically with time; that behavior is a separate proposed feature.
+Check `status` again. At zero hunger the response is `I'm already full!` and no feeding change occurs. If asleep, wait until the pet wakes; dead pets cannot eat. See [full-pet feedback](feed-full.md).

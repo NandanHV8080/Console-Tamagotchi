@@ -1,7 +1,14 @@
-# Let Your Pet Age — Issue #25
+# Let the pet age — #25
 
-Your pet starts as an egg on day 0. Its life stages are Baby (day 1), Child (day 5), and Adult (day 12). A new stage generates a message.
+[User Guide](../index.md) · [Quick start](../quick-start.md)
 
-Use `wait 24` to advance 24 ticks, equal to one in-game day. You can also allow real time to pass: the game processes each completed 10-second tick when you next submit a command. Run `status` to inspect the new stage and age.
+The pet starts at day 0 as an egg. Enter `wait 24` to advance a full day, then `status` to see its stage if the pet remains alive.
 
-A dead pet no longer ages. The game does not refresh itself while waiting for keyboard input. The `wait` command is intended for predictable demonstration and testing.
+| Age in game days | Stage |
+| --- | --- |
+| 0 | Egg |
+| 1–4 | Baby |
+| 5–11 | Child |
+| 12 and above | Adult |
+
+A stage-change message looks like `Mochi has grown into a baby!`. One day contains 24 ticks; the reviewed clock uses 10 real seconds per tick. Time is caught up on input, not continuously redrawn in the terminal. Dead pets stop aging. Long waits can be harmful when needs progression is enabled, so care for the pet between waits.

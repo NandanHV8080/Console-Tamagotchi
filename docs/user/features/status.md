@@ -1,18 +1,19 @@
-# View Your Pet's Status — Issue #23
+# View current state — #23
 
-Enter `status` after starting the game. The screen displays the name, life stage, age in days, hunger, happiness, energy, health, and overall mood. Higher hunger means a greater need for food; higher happiness, energy, and health are better.
+[User Guide](../index.md) · [Quick start](../quick-start.md)
 
-Example:
+Enter `status` to inspect the pet before and after care. A new Chill Pug has starting values like these (before elapsed ticks):
 
 ```text
-> status
 Name: Mochi
 Stage: Egg | Age: 0 days
 Hunger: 50/100
 Happiness: 50/100
 Energy: 50/100
 Health: 100/100
+Breed: Chill Pug
+Cleanliness: 100/100
 Mood: Happy
 ```
 
-The command does not change the pet or advance simulation time by itself. If the pet is dead, a death message appears instead of normal living stats. See [Aging](aging.md) for life stages.
+Higher hunger is worse; higher happiness, energy, health and cleanliness are better. Boredom is used in feelings. Mood summarizes the condition; sickness takes priority over dirtiness. The display itself does not mutate state, although elapsed time can be processed before it. A dead pet displays its name and age reached rather than normal statistics.

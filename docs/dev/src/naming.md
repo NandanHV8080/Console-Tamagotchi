@@ -1,5 +1,7 @@
-# Naming and renaming
+# Naming and validation — src/naming.py
 
-`src/naming.py:validate_name(value)` is the single authority for allowed names: one to fifteen characters, ASCII letters, digits, spaces and hyphens, not blank. `create_pet` creates an egg-stage pet and `prompt_for_pet` obtains a valid name interactively. `src/rename.py:rename_pet` reuses exactly the same validation and does not change any other stat.
+[Developer Guide](../index.md) · [Test report](../tests/test-results.md)
 
-New game creation asks for a breed after naming, using `src/breeds.py:choose_breed` and `create_breed_pet`. Tests: `python -m pytest -q tests/test_naming.py tests/test_rename_pet.py tests/test_breeds.py`.
+`validate_name(value)` trims surrounding whitespace and returns a 1–15 character ASCII letter/digit/space/hyphen name, otherwise raises `ValueError`. `create_pet(name)` creates a legacy egg with validated identity. `prompt_for_pet(input_fn, output_fn)` retries invalid input and supports injected I/O for tests. The breed factory reuses validation for a breed-specific egg. `rename_pet` also reuses it so naming rules cannot diverge.
+
+[Source](../../../src/naming.py) · [Tests](../../../tests/test_naming.py) · [Breed](breed.md) · [Rename](rename.md)

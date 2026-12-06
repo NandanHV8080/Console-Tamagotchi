@@ -1,21 +1,11 @@
-# #34 — Save/load compatibility with new fields
+# Compatibility with earlier saves — #34
 
-## Why use it?
+[User Guide](../index.md) · [Quick start](../quick-start.md)
 
-The existing save/load feature still uses the local `savegame.json`. This update keeps the prior format compatible while retaining the new breed and cleanliness fields in fresh saves. At startup, if a save file exists, the player is asked whether to load it before creating a new pet. Missing or corrupt files are handled without crashing; corrupt saves fall back to new-pet creation.
+Existing version-1 saves can be loaded even if they do not contain breed or cleanliness. The pet receives the default blank legacy breed and cleanliness 100 if those fields are missing. New saves retain both attributes.
 
-## How to use
+1. Keep a backup of an earlier save, if available.
+2. Start the game from the same project directory and load the save.
+3. Check `status` and save again if you want to retain the current state.
 
-1. Start the game using `python -m src.game`.
-2. Enter your pet name and choose a breed.
-3. Type `save` when prompted.
-4. Observe the response and use `status` to check the updated values.
-
-Example output:
-
-```text
-> save
-Game saved.
-```
-
-Invalid commands display a message rather than crashing. Commands that require a living pet cannot be used after death.
+A corrupt or unsupported file cannot be restored; the `load` command reports the error without replacing the current pet. If a startup restore option is offered, follow its prompt to begin a new pet instead when restoration fails.

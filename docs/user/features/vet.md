@@ -1,21 +1,12 @@
-# #36 — Take the pet to the vet
+# Take the pet to the vet — #36
 
-## Why use it?
+[User Guide](../index.md) · [Quick start](../quick-start.md)
 
-`heal` restores up to 30 health points (capped at 100). A fully healthy pet, dead pet or sleeping pet cannot visit the vet.
-
-## How to use
-
-1. Start the game using `python -m src.game`.
-2. Enter your pet name and choose a breed.
-3. Type `heal` when prompted.
-4. Observe the response and use `status` to check the updated values.
-
-Example output:
+If the pet is alive, awake and injured, enter `heal` to restore up to 30 health points. For a pet named Mochi at 60 health, the response is:
 
 ```text
 > heal
 The vet gave Mochi some medicine. Health is now 90/100.
 ```
 
-Invalid commands display a message rather than crashing. Commands that require a living pet cannot be used after death.
+Use `status` to compare health before and after. Recovery is capped at 100. A fully healthy pet receives `Mochi is perfectly healthy. No vet visit needed.` Sleeping pets must wake first; dead pets cannot be revived. Veterinary care restores health but does not fix hunger or dirtiness.

@@ -1,9 +1,13 @@
-# Name Your Pet
+# Name your pet — #20
 
-**Purpose:** Give your pet a recognizable identity when starting the game.
+[User Guide](../index.md) · [Quick start](../quick-start.md)
 
-1. From the project root, run `python -m src.game`.
-2. At `Name your pet (1-15 characters):`, enter a name such as `Mochi`.
-3. The welcome message and `status` output display the name.
+Give your pet a recognizable identity. Launch the game, enter `Mochi` at `Name your pet (1-15 characters):` and check its name with `status`. Names allow English letters, digits, spaces and hyphens; surrounding spaces are trimmed. Invalid or empty names are rejected and retried.
 
-Names may include English letters, digits, spaces, and hyphens; surrounding spaces are trimmed. Blank names, names above 15 characters, or names with symbols are rejected with an explanation and another prompt. Renaming an existing pet is outside the seven original features.
+```text
+Name your pet (1-15 characters): Cat!
+Use only letters, digits, spaces, and hyphens.
+Name your pet (1-15 characters): Mochi
+```
+
+After naming, choose your [breed](breed.md) when prompted. To change the name later, see [Rename](rename.md).

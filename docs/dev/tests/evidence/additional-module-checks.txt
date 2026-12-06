@@ -1,0 +1,44 @@
+Direct assertion checks (not part of the 140 pytest cases).
+
+Script:
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
+from src.breeds import BREEDS, create_breed_pet
+from src.aging import AgingClock
+from src.persistence import save_game, load_game
+from src.vet import heal
+from src.hygiene import advance_hygiene
+with TemporaryDirectory() as d:
+    path=Path(d)/"save.json"
+    pet=create_breed_pet("Mochi",BREEDS[2]); pet.cleanliness=42
+    clock=AgingClock(ticks_into_day=7)
+    save_game(pet,clock,0,path)
+    assert load_game(path)==(pet,clock,0)
+    print("PASS: breed, cleanliness and partial-day clock round trip")
+    data=json.loads(path.read_text()); del data['pet']['breed']; del data['pet']['cleanliness']; path.write_text(json.dumps(data))
+    old,oldclock,left=load_game(path)
+    assert old.breed=='' and old.cleanliness==100 and oldclock==clock and left==0
+    print("PASS: legacy optional-field defaults")
+    save_game(pet,clock,0,path); data=json.loads(path.read_text()); data['pet']['breed']='Unknown'; path.write_text(json.dumps(data))
+    try: load_game(path)
+    except ValueError: print("PASS: invalid breed rejected")
+    else: raise AssertionError('invalid breed accepted')
+    save_game(pet,clock,0,path); data=json.loads(path.read_text()); data['pet']['cleanliness']=101; path.write_text(json.dumps(data))
+    try: load_game(path)
+    except ValueError: print("PASS: invalid cleanliness rejected")
+    else: raise AssertionError('invalid cleanliness accepted')
+    pet.health=60; assert heal(pet).endswith('90/100.') and pet.health==90
+    pet.sleeping=True; assert 'sleeping' in heal(pet) and pet.health==90
+    print("PASS: 30-point treatment and sleeping guard")
+    pet.sleeping=False; pet.health=2; pet.cleanliness=0; advance_hygiene(pet,5)
+    assert not pet.is_alive and pet.cleanliness==0
+    print("PASS: hygiene neglect reaches death and stops")
+
+Actual output:
+PASS: breed, cleanliness and partial-day clock round trip
+PASS: legacy optional-field defaults
+PASS: invalid breed rejected
+PASS: invalid cleanliness rejected
+PASS: 30-point treatment and sleeping guard
+PASS: hygiene neglect reaches death and stops

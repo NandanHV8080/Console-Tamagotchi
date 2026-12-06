@@ -1,13 +1,9 @@
-# #48 — Interactive minigames — Developer notes
+# Minigames — src/minigames.py
 
-## Module contract
+[Developer Guide](../index.md) · [Test report](../tests/test-results.md)
 
-`src/minigames.py` exports `begin` and `respond` with a `MiniGame` dataclass. `GameSession` owns the temporary minigame mode. Random choice is injectable for deterministic testing, and cancellation never calls the reward function.
+`begin(pet)` returns `(MiniGame | None, message)`, rejecting dead, sleeping or low-energy pets. `MiniGame` holds menu mode, secret and guesses used. `respond(pet, game, raw, rng=None)` returns the next round state or `None` when finished, plus feedback. Random generation can be injected for deterministic tests.
 
-## Regression tests
+Guessing uses values 1–10 and three valid attempts. Rock-paper-scissors ends after one valid choice. Completion charges 10 energy and grants 15 happiness for a win or 5 for a loss/draw, with clamping. `back` cancels without applying rewards. Invalid entries retain round state. The CLI owns round state and must route inputs to `respond` while a game is active. If time advances during a round, verify the final coordinator rechecks whether the pet can still participate before awarding results.
 
-Run `python -m pytest -v tests/test_minigames.py` from the repository root, followed by `python -m pytest -q`.
-
-## Verification
-
-Review the issue acceptance criteria, preserve the existing public interfaces, and use an MR with a teammate reviewer. After committing, copy a GitLab commit-specific permalink to a relevant docstring or explanatory source comment for issue evidence.
+[Source](../../../src/minigames.py) · [Tests](../../../tests/test_minigames.py)

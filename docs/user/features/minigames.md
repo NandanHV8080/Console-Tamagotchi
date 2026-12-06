@@ -1,21 +1,18 @@
-# #48 — Interactive minigames
+# Interactive minigames — #48
 
-## Why use it?
+[User Guide](../index.md) · [Quick start](../quick-start.md)
 
-Type `minigame`, choose 1 or 2, and follow the prompts. In the guessing game you have three attempts and get higher/lower hints. Rock-paper-scissors plays one round. Games consume 10 energy and award 15 happiness for winning, 5 for losing. Type `back` at any time to cancel without changing stats.
-
-## How to use
-
-1. Start the game using `python -m src.game`.
-2. Enter your pet name and choose a breed.
-3. Type `minigame` when prompted.
-4. Observe the response and use `status` to check the updated values.
-
-Example output:
+A living, awake pet with at least 10 energy can play. Enter `minigame`, then select a number from the menu.
 
 ```text
-> minigame
-Choose a minigame: 1. Guess the number  2. Rock, paper, scissors
+Choose a minigame:
+1. Guess the number
+2. Rock, paper, scissors
+(type 'back' to cancel)
 ```
 
-Invalid commands display a message rather than crashing. Commands that require a living pet cannot be used after death.
+**Guess the number:** choose `1`; guess a whole number from 1 to 10. You have three valid guesses, with higher/lower hints between them. Invalid input does not consume an attempt.
+
+**Rock-paper-scissors:** choose `2`; enter `rock`, `paper` or `scissors`. One round ends with a win, loss or draw.
+
+A completed round costs 10 energy. A win grants up to 15 happiness; a loss or draw grants up to 5. Type `back` before completion to cancel without the minigame reward or cost. Elapsed simulation time may still affect the pet independently. Use `status` afterwards.

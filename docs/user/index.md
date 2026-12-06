@@ -1,71 +1,47 @@
 # Console Tamagotchi — User Guide
 
-Console Tamagotchi is a terminal-based virtual pet game. This guide covers the seven integrated features in the current release.
+Console Tamagotchi is a virtual pet game played by typing commands in a terminal. Give your companion a name, choose its breed and keep it healthy as it grows. Feeding, playing, sleeping, hygiene and veterinary care help you manage its needs; minigames add interactive challenges. Save your progress so you can return to your pet later.
 
-## Start the game
+## Start playing
 
-1. Install Python 3.12 and clone the repository.
-2. Open a terminal in the repository root. On Windows, create a virtual environment once with `py -3.12 -m venv .venv`, then install development dependencies using `.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt`.
-3. Run `python -m src.game` (or `.\.venv\Scripts\python.exe -m src.game` in PowerShell without activation).
-4. Enter a valid pet name, then type `help` for commands.
+Follow the [Quick Start](quick-start.md) to install and launch the game, then use `help` to see the available commands. Use [the first-session walkthrough](first-session.md) to learn the care loop.
 
-For detailed Windows/Linux/macOS setup, see [Setup Guide](../setup.md).
+## Feature guides
 
-## Commands
-
-| Command | What happens |
+| What you want to do | Guide |
 | --- | --- |
-| `status` | Shows the pet's name, stage, age, hunger, happiness, energy, health, and overall mood. |
-| `play` | Increases happiness, decreases boredom, and costs energy when permitted. |
-| `feed` | Reduces hunger when the pet is alive and awake. |
-| `sleep` | Starts a nap; energy recovers as time passes. |
-| `feelings` / `feel` | Displays a message based on the pet's current condition without changing it. |
-| `wait` or `wait 3` | Advances one or three simulation ticks. |
-| `help` | Lists available commands. |
-| `quit` / `exit` | Ends the session. |
+| Create a pet | [Naming](features/naming.md) · [Choose breed](features/breed.md) |
+| Understand its condition | [Status](features/status.md) · [Feelings](features/feelings.md) |
+| Care for it | [Feed](features/feed.md) · [Play](features/play.md) · [Sleep](features/sleep.md) |
+| Advance time | [Aging](features/aging.md) · [Needs progression](features/needs-progression.md) |
+| Maintain hygiene and health | [Clean and bathe](features/cleanliness.md) · [Veterinary care](features/vet.md) |
+| Play a minigame | [Guess the number and rock-paper-scissors](features/minigames.md) |
+| Change identity | [Rename](features/rename.md) |
+| Continue or restart | [Save/load](features/save-load.md) · [Save compatibility](features/save-load-compatibility.md) · [Game over](features/game-over.md) |
+| Navigate commands | [Command shortcuts](features/shortcuts.md) |
 
-## Step-by-step feature guides
+## Quick command reference
 
-- [Name the pet](features/naming.md)
-- [Show status](features/status.md)
-- [Age and life stages](features/aging.md)
-- [Play](features/play.md)
-- [Feed](features/feed.md)
-- [Sleep](features/sleep.md)
-- [Express feelings](features/feelings.md)
-
-## Suggested first session
-
-```text
-Name your pet (1-15 characters): Mochi
-> status
-> play
-> feed
-> sleep
-> play
-> wait 3
-> feelings
-> wait 24
-> status
-> quit
-```
-
-The pet starts as an egg. At day 1 it becomes a baby, at day 5 a child, and at day 12 an adult. One day equals 24 simulation ticks; one real-time tick equals 10 seconds. Real elapsed ticks are processed when you enter the next command, so the terminal does not update while it waits for input.
-
-## Restrictions and limitations
-
-- Pets cannot play, eat, or start a second nap while asleep. Playing also requires sufficient energy. A fully rested pet cannot start another nap.
-- Dead pets cannot be cared for; their status shows a death message.
-- Pet needs do **not** degrade automatically with time in this release; that is a separate proposed feature.
-- There is no in-game save/load, restart, pet-type selection, renaming, or vet command. Closing the game ends the current session.
-
-## Troubleshooting
-
-| Problem | Solution |
+| Command | Purpose |
 | --- | --- |
-| `No module named src` | Run from the repository root with `python -m src.game`. |
-| `No module named pytest` | Install `requirements-dev.txt` into the selected Python environment (pytest is used for tests, not gameplay). |
-| Invalid name | Use 1–15 English letters, digits, spaces, or hyphens; blank names are rejected. |
-| Play fails | Check energy and whether the pet is asleep. |
-| Sleep fails | Check if the pet is already asleep or has full energy. |
-| No apparent aging | Use `wait 24` or allow real time to elapse and enter another command. |
+| `status` | Inspect current state. |
+| `feed` / `play` / `sleep` | Feed, entertain or rest the pet (enter one command at a time). |
+| `feelings` (or `feel`) | Ask the pet how it feels. |
+| `wait [n]` | Advance one or n ticks; n must be a positive whole number. |
+| `clean` / `bathe` | Improve cleanliness. |
+| `heal` | Restore health at the vet. |
+| `minigame` | Open the game menu. |
+| `rename Biscuit` | Rename the pet. |
+| `save` / `load` | Save or restore local progress. |
+| `help` | List commands supported by the running version. |
+| `quit` (or `exit`) | Exit the game. |
+
+## Glossary
+
+- **Tick:** one simulation time step (10 real seconds in the reviewed game); 24 ticks make a game day.
+- **Stage:** egg, baby, child or adult.
+- **Hunger/boredom:** higher values represent greater need; happiness, energy, health and cleanliness are better when higher.
+- **Breed:** a preset with distinct starting needs and progression rates.
+- **Save:** local snapshot of the pet and clock; a successful load replaces the current session.
+
+See [Troubleshooting](troubleshooting.md) for setup or gameplay problems. Exact additional shortcuts, startup restoration and game-over prompts must match the final `help` menu and running game. No pet breeding is part of the release.

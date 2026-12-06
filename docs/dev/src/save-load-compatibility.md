@@ -1,13 +1,24 @@
-# #34 — Save/load compatibility with new fields — Developer notes
+# Persistence and compatibility — src/persistence.py
 
-## Module contract
+[Developer Guide](../index.md) · [Test report](../tests/test-results.md)
 
-`src/persistence.py` validates optional new breed and cleanliness values when reading saves, while required legacy fields remain unchanged. The version number and file location are preserved. `main()` checks for an existing save and offers startup restoration before prompting for a new pet. Invalid files produce a helpful error and a new-pet flow.
+`save_game(pet, clock, sleep_remaining, path=SAVE_PATH)` writes version-1 JSON. `load_game(path=SAVE_PATH)` returns `(Pet, AgingClock, remaining_ticks)` only after validation. The default path is `savegame.json` in the current working directory. Errors are handled by the CLI.
 
-## Regression tests
+## Format
 
-Run `python -m pytest -v tests/test_new_integration.py` from the repository root, followed by `python -m pytest -q`.
+```json
+{
+  "version": 1,
+  "pet": {"name": "Mochi", "stage": "EGG", "age_days": 0,
+          "hunger": 50, "happiness": 50, "energy": 50, "health": 100,
+          "sleeping": false, "boredom": 50, "breed": "Chill Pug", "cleanliness": 100},
+  "clock": {"ticks_per_day": 24, "ticks_into_day": 0},
+  "sleep_remaining": 0
+}
+```
 
-## Verification
+The encoder includes constructor fields of scalar or Enum type. Validation rejects unknown fields, missing required legacy fields, unsupported versions/types, invalid names, out-of-range stats, invalid breed names and inconsistent sleeping/countdown state. Missing optional breed/cleanliness fields use model defaults. A blank breed is allowed. The full format validates the stage Enum; it does not independently verify its consistency with age. New complex fields need explicit schema work.
 
-Review the issue acceptance criteria, preserve the existing public interfaces, and use an MR with a teammate reviewer. After committing, copy a GitLab commit-specific permalink to a relevant docstring or explanatory source comment for issue evidence.
+The writer validates before writing, creates a temporary file in the same directory, flushes it, and replaces the previous save atomically using `os.replace`. A failed write must not destroy the previous save. Generated saves are ignored by Git. Active minigame state and fractional wall-clock time are not part of this format. Startup restoration is a coordinator responsibility; the ordinary `load` handler is already present.
+
+[Source](../../../src/persistence.py) · [Regression tests](../../../tests/test_persistence.py)

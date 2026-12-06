@@ -1,13 +1,9 @@
-# #47 — Clean and bathe the pet — Developer notes
+# Hygiene — src/hygiene.py
 
-## Module contract
+[Developer Guide](../index.md) · [Test report](../tests/test-results.md)
 
-`src/hygiene.py` owns CLEAN_GAIN, BATH_ENERGY_COST, DIRT_PER_TICK, DIRTY_THRESHOLD and HEALTH_LOSS_PER_DIRTY_TICK. `advance_hygiene` applies damage tick by tick, preventing damage before the threshold is crossed.
+`clean(pet)` restores up to 30 cleanliness with no energy cost. `bathe(pet)` sets cleanliness to 100 and spends 10 energy. Both reject dead, sleeping or already spotless pets; bathing additionally checks energy.
 
-## Regression tests
+`advance_hygiene(pet, ticks)` decreases cleanliness by one per tick and reduces health by one on each tick where cleanliness is below 20. It stops on death, rejects negative ticks and clamps stats. Applying damage tick by tick avoids charging damage for ticks before the threshold is crossed. Call this from the simulation coordinator rather than from status rendering.
 
-Run `python -m pytest -v tests/test_hygiene.py` from the repository root, followed by `python -m pytest -q`.
-
-## Verification
-
-Review the issue acceptance criteria, preserve the existing public interfaces, and use an MR with a teammate reviewer. After committing, copy a GitLab commit-specific permalink to a relevant docstring or explanatory source comment for issue evidence.
+[Source](../../../src/hygiene.py) · [Tests](../../../tests/test_hygiene.py)
