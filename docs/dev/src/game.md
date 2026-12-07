@@ -2,20 +2,37 @@
 
 [Developer Guide](../index.md) · [Test report](../tests/test-results.md)
 
-The entry point is `python -m src.game`. `main()` handles input/output and elapsed time with `time.monotonic()`, carrying fractional seconds forward. `TICK_SECONDS = 10.0`; `AgingClock` defaults to 24 ticks per day.
+The entry point is `python -m src.game`. `main()` uses `time.monotonic()` to catch up elapsed ticks before each submitted input, carrying fractional seconds forward. `TICK_SECONDS = 10.0`; `AgingClock` defaults to 24 ticks per day. Explicit `wait` adds simulation ticks separately.
 
 | Interface | Contract |
 | --- | --- |
-| `GameSession(pet, clock, sleep_remaining=0)` | Owns one shared pet and its simulation progress. |
-| `command(raw)` | Parses one command, returns response text. |
+| `GameSession(pet, clock, sleep_remaining=0, game_over_announced=False, minigame=None)` | Owns the shared pet, simulation progress and transient interaction state. |
+| `command(raw)` | Parses one command or active minigame input and returns response text. |
 | `advance(ticks)` | Processes elapsed simulation time and returns event messages. Negative ticks raise `ValueError`. |
-| `handle_game_command(pet, clock, raw)` | Legacy wrapper; does not preserve the sleep countdown between calls. |
-| `main()` | Input loop, initial pet, clock catch-up, exit. |
+| `day_progress()` | Reports elapsed and remaining ticks without modifying the clock. |
+| `handle_game_command(pet, clock, raw)` | Legacy wrapper for older tests; does not preserve sleeping or minigame state and strips day-progress text from legacy responses. |
+| `main()` | Startup restoration or creation, terminal input, time catch-up, interactive restart and exit. |
 
 ## Command delegation
 
-`status` → `format_status`; `feed` → `feed`; `play` → `play`; `sleep` → `start_sleep` / `advance_sleep`; `feelings` / `feel` → `express_feelings`; `wait [n]` → `advance`; `save` / `load` → persistence. `quit` / `exit` are handled by the outer loop. The load path replaces the pet, clock and sleep countdown only on success and resets the wall-time baseline.
+| Command | Implementation |
+| --- | --- |
+| `status` | `format_status` plus `day_progress()` for living pets |
+| `feed`, `play`, `sleep` | `feed`, `play`, `start_sleep` (starts sleep countdown) |
+| `feelings`, `feel` | `express_feelings` |
+| `wait [n]` | Validates positive tick count, calls `advance`, reports day progress |
+| `clean`, `bathe`, `heal` | `clean`, `bathe`, `heal` |
+| `rename <name>` | `rename_pet` with original argument case |
+| `minigame` | `begin`; subsequent input goes to `respond` until completion or `back` |
+| `save`, `load` | `save_game`, `load_game`; successful load clears active minigame and replaces pet, clock and sleep countdown |
+| `new` | After death, outer loop prompts for name and breed, then resets session; rejected while alive |
+| `help` | `GAME_HELP` |
+| `quit`, `exit` | Outer loop exits when no minigame is active |
 
-Additional interfaces for the final CLI are `choose_breed` / `create_breed_pet`, `rename_pet`, `heal`, `clean` / `bathe`, and `minigames.begin` / `respond`. Breed rates and hygiene belong in the time coordinator; restart and additional aliases belong in the CLI. See [integration checks](../architecture.md) for the remaining verification. Do not use the legacy wrapper for ongoing sleep.
+At startup, `main` offers restoration when `savegame.json` exists. A failed startup restoration falls back to fresh name/breed selection. Direct calls to `GameSession.command("new")` instead create a Chill Pug with the old name (the noninteractive path used in tests). The terminal path asks for both values. Loading or creating a replacement resets fractional wall-clock tracking; save files do not simulate offline time.
 
-[Source](../../../src/game.py) · [Command tests](../../../tests/test_game.py) · [Integration tests](../../../tests/test_integration.py)
+## Tick ordering and limitations
+
+Each living tick advances the aging clock, calls `advance_needs`, applies `advance_sleep`, and calls `advance_hygiene`. Death produces a single game-over event and ends the batch. The current sleep protection is latched at the start of `advance`, so energy drain can remain suppressed after waking within the same batch. This is a known consistency limitation, not a feature guarantee. Use small waits when testing sleep. The `feel` and `exit` aliases are accepted but omitted from `GAME_HELP`. Active minigames are not saved and their inputs bypass normal command dispatch; use `back` to cancel.
+
+[Source](../../../src/game.py) · [Command tests](../../../tests/test_game.py) · [Core integration tests](../../../tests/test_integration.py) · [New integration tests](../../../tests/test_new_integration.py) · [Game-over tests](../../../tests/test_game_over.py)

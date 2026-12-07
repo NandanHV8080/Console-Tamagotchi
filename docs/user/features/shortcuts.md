@@ -2,13 +2,13 @@
 
 [User Guide](../index.md) · [Quick start](../quick-start.md)
 
-Enter `help` to see the available commands and shortcuts. The verified aliases are `feel` for `feelings` and `exit` for `quit`. Ordinary command words are case-insensitive in the reviewed CLI.
+At the main prompt, the following aliases are implemented:
 
-```text
-> feel
-I'm feeling happy and full of life!
-> exit
-Goodbye!
-```
+| Shortcut | Equivalent command |
+| --- | --- |
+| `feel` | `feelings` |
+| `exit` | `quit` |
 
-Other shortcuts should be taken from the final help menu. Enter only one action per line; when a minigame is active, follow its menu rather than using unrelated commands.
+Command words are case-insensitive, so `FEEL` also works. Rename arguments preserve their original case. The `help` menu lists the canonical commands but currently omits these two aliases. There are no other explicit command aliases in this revision.
+
+Enter one command per line. During a minigame, use `back` to return to the main prompt before using an ordinary command or exiting. `wait` without an argument advances one tick.

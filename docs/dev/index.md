@@ -4,7 +4,7 @@
 
 ## Architecture
 
-The game entry point manages terminal I/O and delegates actions to feature functions. A single `Pet` dataclass represents mutable pet state; `GameSession` owns it, the aging clock and the sleep countdown. Independent modules perform care, naming, breed selection, hygiene, veterinary treatment and minigame logic, while read-only functions describe condition. Persistence serializes the shared state and clock and returns a replacement session state only after validation.
+The game entry point manages terminal I/O and delegates actions to feature functions. A single `Pet` dataclass represents mutable pet state; `GameSession` owns it, the aging clock, sleep countdown, game-over notification flag and active minigame state. Independent modules perform care, naming, breed selection, hygiene, veterinary treatment and minigame logic, while read-only functions describe condition. Persistence serializes the shared state and clock and returns a replacement session state only after validation.
 
 ## Source and test map
 
@@ -18,11 +18,14 @@ The game entry point manages terminal I/O and delegates actions to feature funct
 | [play.py](../../src/play.py) | Play | [Guide](src/play-feelings.md) | [Tests](../../tests/test_play.py) |
 | [feelings.py](../../src/feelings.py) | Emotional feedback | [Guide](src/play-feelings.md) | [Tests](../../tests/test_feelings.py) |
 | [breeds.py](../../src/breeds.py) | Breed presets and rates | [Guide](src/breed.md) | [Tests](../../tests/test_breeds.py) |
+| [needs.py](../../src/needs.py) | Breed-specific needs progression | [Guide](src/needs.md) | [Tests](../../tests/test_needs_progress.py) |
 | [rename.py](../../src/rename.py) | Renaming | [Guide](src/rename.md) | [Tests](../../tests/test_rename_pet.py) |
 | [vet.py](../../src/vet.py) | Veterinary care | [Guide](src/vet.md) | [Tests](../../tests/test_vet.py) |
 | [hygiene.py](../../src/hygiene.py) | Hygiene | [Guide](src/cleanliness.md) | [Tests](../../tests/test_hygiene.py) |
 | [minigames.py](../../src/minigames.py) | Minigames | [Guide](src/minigames.md) | [Tests](../../tests/test_minigames.py) |
 | [persistence.py](../../src/persistence.py) | Save/load | [Guide](src/save-load-compatibility.md) | [Tests](../../tests/test_persistence.py) |
+
+Cross-feature tests: [Core integration](../../tests/test_integration.py), [New command integration and startup restoration](../../tests/test_new_integration.py), [Game over and restart](../../tests/test_game_over.py), [Feeding regression](../../tests/test_feeding_full_bug.py).
 
 Additional references: [Architecture and integration](architecture.md), [Project planning and course evidence](project-plan.md), [Source documentation evidence](source-evidence.md), [Test guide and results](tests/index.md), [Bug fix evidence](tests/bug-fixes.md).
 
@@ -40,4 +43,4 @@ python -m src.game
 4. Run targeted tests, the full suite, then actual terminal scenarios. `git diff --check` checks whitespace only.
 5. Push only intended files; link the issue in the MR and obtain a teammate review. Do not mark an acceptance criterion passed until verified.
 
-The runtime depends on the standard library, and pytest is listed in `requirements.txt`. No GitLab CI configuration was present in the reviewed snapshot; do not infer CI success from a local run. See the [integration notes](architecture.md) for the final command-wiring checks.
+The runtime depends on the standard library, and pytest is listed in `requirements.txt`. No GitLab CI configuration was present in the reviewed snapshot; do not infer CI success from a local run. See the [integration notes](architecture.md) for current integration behavior and remaining edge cases.

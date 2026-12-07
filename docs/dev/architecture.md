@@ -8,7 +8,9 @@ flowchart TD
   SESSION --> PET[Shared Pet state]
   SESSION --> CLOCK[AgingClock]
   SESSION --> CARE[Care / Play / Feelings]
-  SESSION --> NEW[Breed / Rename / Hygiene / Vet / Minigames]
+  SESSION --> NEW[Breed / Rename / Vet / Minigames]
+  SESSION --> NEEDS[Needs and hygiene progression]
+  NEEDS --> PET
   SESSION --> SAVE[Persistence]
   CARE --> PET
   NEW --> PET
@@ -17,7 +19,7 @@ flowchart TD
   SAVE --> FILE[savegame.json]
 ```
 
-The diagram shows the intended integrated structure; individual feature modules and their contracts are available. The final CLI coordinator must connect them in one consistent dispatch path.
+The diagram represents the integrated `GameSession` in the current release snapshot (`50de9c5`). The CLI creates or restores a pet, dispatches all implemented commands, and processes elapsed simulation ticks before handling each submitted input.
 
 ## Invariants and boundaries
 
@@ -29,6 +31,6 @@ The diagram shows the intended integrated structure; individual feature modules 
 
 ## Integration checks
 
-Review the final `GameSession.advance` implementation for breed-specific needs, hygiene, sleep and death ordering, including large waits. Ensure `rename` preserves the supplied name's case, the minigame state routes choices and cancellation correctly, and the startup/restart flow initializes or restores all session state. Verify every alias in `help`, and ensure an invalid load does not replace the active pet. A long wait must not accidentally age a pet after death.
+`GameSession.advance` processes each tick in order: aging, breed-specific needs, sleep recovery, hygiene, then death notification. On death it clears sleep and minigame state and stops processing further ticks. The command handler preserves the case of rename arguments, routes active minigame input to `respond`, and installs a loaded snapshot only after validation. The outer CLI handles interactive name/breed selection on startup and after `new`, and resets wall-time tracking after replacement.
 
-The supplied coordinator currently routes the original commands plus save/load. The additional feature functions are tested independently; exact new command routing, time rules and restart flow require the final integration revision. See [test results](tests/test-results.md).
+The integrated automated suite covers these paths; see [test results](tests/test-results.md) and [the CLI coordinator](src/game.md). Remaining edge cases include sleep energy drain after waking during a multi-tick advance, Unicode numeric input validation and minigame energy changes during a round. `feel` and `exit` work but are not listed in `help`. Final manual acceptance and GitLab issue verification remain separate from automated results.

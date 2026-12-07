@@ -105,7 +105,7 @@ restore_aging(new_pet, new_clock, data)
 ## Known limitations
 
 - Aging only changes age and stage. Stage-specific behaviour (such as different ASCII art or faster hunger for babies) is out of scope for this version.
-- Nothing in this module calls `tick()` automatically. The caller (the game loop) decides what drives time; `game.py` uses the `wait` command for this.
+- Nothing in this module calls `tick()` automatically. The caller (the game loop) decides what drives time; `game.py` advances the clock for both explicit `wait` commands and real-time catch-up on submitted input.
 
 
 

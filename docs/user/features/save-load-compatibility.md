@@ -8,4 +8,4 @@ Existing version-1 saves can be loaded even if they do not contain breed or clea
 2. Start the game from the same project directory and load the save.
 3. Check `status` and save again if you want to retain the current state.
 
-A corrupt or unsupported file cannot be restored; the `load` command reports the error without replacing the current pet. If a startup restore option is offered, follow its prompt to begin a new pet instead when restoration fails.
+A corrupt or unsupported file cannot be restored; the `load` command reports the error without replacing the current pet. If startup restoration fails, the game reports the error and prompts for a fresh name and breed.
