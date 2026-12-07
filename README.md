@@ -50,7 +50,6 @@ Features are listed in customer demonstration priority order.
 | Veterinary care | [#36](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/36) | Restore health using `heal`. | [Guide](docs/user/features/vet.md) |
 | Game over and restart | [#37](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/37) | Start again after the pet dies. | [User Guide](docs/user/index.md) |
 | Save and load | [#34](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/34) | Restore progress, including breed and cleanliness. | [Guide](docs/user/features/save-load.md) · [Compatibility](docs/user/features/save-load-compatibility.md) |
-| Command shortcuts | [#45](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/45) | Enter common actions more quickly. | [User Guide](docs/user/index.md) |
 
 Feature definitions, MoSCoW priorities, cost estimates and acceptance criteria are recorded in the [GitLab issues](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/issues). The optional pet breeding proposal ([#43](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/43)) is outside the project scope.
 
