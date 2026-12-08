@@ -10,7 +10,7 @@ A Python command-line virtual pet game in which players raise and care for a dig
 
 **Google Drive:** https://drive.google.com/drive/folders/1aId7kTBeNk37J6gqmqnTOsyYRiH5mGKG
 
-The video consists of 17 videos worth 18 minute 53 seconds and demonstrates the core gameplay and all agreed value-enhancing features. The video description will include feature timestamps and corresponding GitLab issue links, as required by the [course demonstration guidelines](https://okt.inf.szte.hu/projektmunka/en/task/project_demonstration.html).
+The video consists of 17 videos worth 19 minute 57 seconds and demonstrates the core gameplay and all agreed value-enhancing features. The video description will include feature timestamps and corresponding GitLab issue links, as required by the [course demonstration guidelines](https://okt.inf.szte.hu/projektmunka/en/task/project_demonstration.html).
 
 ## Quick Start
 
