@@ -7,11 +7,11 @@ Install Python 3.12 and Git before starting. The game uses Python's standard lib
 ## Get the project
 
 ```bash
-git clone https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1.git
-cd backend_devops_project_work_1
+git clone https://github.com/NandanHV8080/Console-Tamagotchi.git
+cd Console-Tamagotchi
 ```
 
-Use your university GitLab credentials or configured SSH access if prompted.
+The repository is public; no university account is required to clone it.
 
 ## Linux and macOS
 

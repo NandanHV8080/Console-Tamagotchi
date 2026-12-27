@@ -2,7 +2,7 @@
 
 [Testing guide](index.md) · [Test report](test-results.md)
 
-## [#50](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/50) — Feeding a fully fed pet
+## Historical issue `#50` — Feeding a fully fed pet
 
 **Environment:** Linux, Python 3.13.5; base commit `56e370c4bd4fedf6c81ced6f672d0da1ec3d10e8`; comparison against the combined source with the corrected care module.
 
@@ -12,15 +12,15 @@
 
 **Root cause:** `feed` clamped hunger to zero but returned the ordinary success message even if no reduction was possible. The new zero-hunger guard returns accurate feedback before changing the pet.
 
-**Regression:** [tests/test_feeding_full_bug.py](../../../tests/test_feeding_full_bug.py) checks full and normal feeding. [Two before/after terminal runs](evidence/feed-full-before-after.txt) confirm the observed fix. [Implementation notes](../src/feed-full.md). Both regression cases passed in the integrated 155-test run. Confirm that the evidence is posted in the original issue and that closure follows the team's review process.
+**Regression:** [tests/test_feeding_full_bug.py](../../../tests/test_feeding_full_bug.py) checks full and normal feeding. [Two before/after terminal runs](evidence/feed-full-before-after.txt) confirm the observed fix. [Implementation notes](../src/feed-full.md). Both regression cases passed in the integrated 155-test run. The original issue-closure record is not part of this public copy.
 
-## [#46](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/46) — Player cannot choose a name
+## Historical issue `#46` — Player cannot choose a name
 
-Earlier team reproduction identified a difference between the old `feature/play-and-feelings` branch and integrated `main`, not a confirmed Linux/macOS incompatibility. The current reviewed CLI prompts for a name and retries invalid input. All 11 [naming tests](../../../tests/test_naming.py) passed in the integrated run; [CLI evidence](evidence/cli-transcript.txt) shows naming on both launches. Confirm the latest remote issue state before closure.
+Earlier team reproduction identified a difference between the old `feature/play-and-feelings` branch and integrated `main`, not a confirmed Linux/macOS incompatibility. The current reviewed CLI prompts for a name and retries invalid input. All 11 [naming tests](../../../tests/test_naming.py) passed in the integrated run; [CLI evidence](evidence/cli-transcript.txt) shows naming on both launches. The original issue-closure record is not part of this public copy.
 
-## [#44](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/44) — Time feedback between days
+## Historical issue `#44` — Time feedback between days
 
-The integrated CLI reports partial-day progress in both `wait` and living-pet `status`, in addition to stage-change events. For example, after `wait 12` from a fresh clock, it reports `Day progress: 12/24 ticks. Next day in: 12 ticks.` The regression `test_wait_reports_partial_day_progress_and_status_does_not_advance` in [test_needs_progress.py](../../../tests/test_needs_progress.py) passed in the 155-test run. The older compatibility wrapper deliberately retains legacy response formatting. Verify the private issue criteria and posted evidence before closure.
+The integrated CLI reports partial-day progress in both `wait` and living-pet `status`, in addition to stage-change events. For example, after `wait 12` from a fresh clock, it reports `Day progress: 12/24 ticks. Next day in: 12 ticks.` The regression `test_wait_reports_partial_day_progress_and_status_does_not_advance` in [test_needs_progress.py](../../../tests/test_needs_progress.py) passed in the 155-test run. The older compatibility wrapper deliberately retains legacy response formatting. The original issue-closure record is not part of this public copy.
 
 ## Additional observation
 

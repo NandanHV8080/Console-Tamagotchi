@@ -81,7 +81,7 @@ Official documentation: https://code.visualstudio.com/docs/python/environments
 The team should use a compatible, stable version of Visual Studio Code.
 
 
-All team members should report their versions through the [`IDE Environment Verified`](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items?show=eyJpaWQiOiIzMCIsImZ1bGxfcGF0aCI6InByb2plY3Qtd29yay9vbmUvMjAyNi9jb3Vyc2Utc2VjdGlvbi1lbmdsaXNoL2JhY2tlbmRfZm9yZ2UvYmFja2VuZF9kZXZvcHNfcHJvamVjdF93b3JrXzEiLCJpZCI6NzAzNjB9) issue.
+The original coursework tracked IDE verification in the historical issue `#30` (IDE Environment Verified). Record your local environment versions before running the project.
 
 ## 8. IDE Backup and Migration
 
@@ -122,7 +122,7 @@ Other alternatives include:
 
 ## 10. Compatibility Verification
 
-Each team member should verify the following on their own machine and record the results in the linked GitLab issue. These are checklist items, not a claim that every machine has been tested.
+Each team member should verify the following on their own machine and record the results in the project's verification checklist. These are checklist items, not a claim that every machine has been tested.
 
 - [ ] VS Code is installed and working.
 - [ ] Python interpreter is detected.

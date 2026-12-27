@@ -7,8 +7,8 @@ Install Python 3.12 and Git. If you already have the project, open its root dire
 ## Linux / macOS
 
 ```bash
-git clone https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1.git
-cd backend_devops_project_work_1
+git clone https://github.com/NandanHV8080/Console-Tamagotchi.git
+cd Console-Tamagotchi
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
@@ -18,8 +18,8 @@ python -m src.game
 ## Windows PowerShell
 
 ```powershell
-git clone https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1.git
-cd backend_devops_project_work_1
+git clone https://github.com/NandanHV8080/Console-Tamagotchi.git
+cd Console-Tamagotchi
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m src.game

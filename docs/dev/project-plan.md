@@ -2,7 +2,7 @@
 
 [Developer Guide](index.md) · [README](../../README.md)
 
-Historical planning record (preserved from the previous README). The approved README defines the intended release scope; exact priorities, estimates and approval decisions remain in GitLab.
+Historical planning record (preserved from the previous README). This historical planning record describes the intended release scope; original private coursework records contain exact estimates and approval decisions.
 
 ## Project overview
 
@@ -37,31 +37,31 @@ The initial release is **not** intended to include a graphical or mobile interfa
 
 The order below is the proposed demonstration sequence;
 
-1. [Give the pet a name](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/20) — personalize the pet.
-2. [Show current state](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/23) — reveal the pet's needs.
-3. [Play with the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/22) — demonstrate state-changing interaction.
-4. [Feed the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/21) — demonstrate care.
-5. [Let the pet sleep](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/24) — recover energy.
-6. [Let the pet age](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/25) — show progression.
-7. [Let the pet's needs change over time](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/42) — show ongoing consequences as time passes.
-8. [Express its feelings](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/26) — show context-sensitive feedback across actions.
-9. [Clean and bathe the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/47) — add a new care need.
-10. [Interactive minigames](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/48) — add active, game-based interaction.
-11. [Choose the pet type](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/33) — add variety with breeds that have their own needs.
-12. [Rename the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/35) — change the pet's name later.
-13. [Take the pet to the vet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/36) — restore the pet's health.
-14. [Game over and start a new pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/37) — show the consequences of neglect and restart.
-15. [Save and load the pet](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/34) — continue the same pet across sessions.
+1. [Give the pet a name](../user/features/naming.md) (historical issue `#20`) — personalize the pet.
+2. [Show current state](../user/features/status.md) (historical issue `#23`) — reveal the pet's needs.
+3. [Play with the pet](../user/features/play.md) (historical issue `#22`) — demonstrate state-changing interaction.
+4. [Feed the pet](../user/features/feed.md) (historical issue `#21`) — demonstrate care.
+5. [Let the pet sleep](../user/features/sleep.md) (historical issue `#24`) — recover energy.
+6. [Let the pet age](../user/features/aging.md) (historical issue `#25`) — show progression.
+7. [Let the pet's needs change over time](../user/features/needs-progression.md) (historical issue `#42`) — show ongoing consequences as time passes.
+8. [Express its feelings](../user/features/feelings.md) (historical issue `#26`) — show context-sensitive feedback across actions.
+9. [Clean and bathe the pet](../user/features/cleanliness.md) (historical issue `#47`) — add a new care need.
+10. [Interactive minigames](../user/features/minigames.md) (historical issue `#48`) — add active, game-based interaction.
+11. [Choose the pet type](../user/features/breed.md) (historical issue `#33`) — add variety with breeds that have their own needs.
+12. [Rename the pet](../user/features/rename.md) (historical issue `#35`) — change the pet's name later.
+13. [Take the pet to the vet](../user/features/vet.md) (historical issue `#36`) — restore the pet's health.
+14. [Game over and start a new pet](../user/features/game-over.md) (historical issue `#37`) — show the consequences of neglect and restart.
+15. [Save and load the pet](../user/features/save-load.md) (historical issue `#34`) — continue the same pet across sessions.
 
 
-16. [Command shortcuts](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items/45) — reduce repeated typing.
+16. [Command shortcuts](../user/features/shortcuts.md) (historical issue `#45`) — reduce repeated typing.
 
 ## Traceability
 
-- [Work items](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/work_items) — requirements, priorities, cost estimates and acceptance criteria.
-- [Merge requests](https://git-okt.sed.inf.szte.hu/project-work/one/2026/course-section-english/backend_forge/backend_devops_project_work_1/-/merge_requests) — implementation and peer review.
+- [Feature guides](../user/index.md) and [acceptance checklist](tests/acceptance-checklist.md) — available requirements and test scenarios; private historical estimates and approvals are not reproduced.
+- [Commit history](https://github.com/NandanHV8080/Console-Tamagotchi/commits/main/) — public implementation and integration history; original review records remain private.
 - [Course assessment](https://okt.inf.szte.hu/projektmunka/en/common/grading.html) — grading criteria.
 - [User documentation](https://okt.inf.szte.hu/projektmunka/en/task/user_documentation.html) and [developer documentation](https://okt.inf.szte.hu/projektmunka/en/task/developer_documentation.html).
 - [Demonstration plan](demo.md) and [test results](tests/test-results.md).
 
-Pet breeding (#43) is excluded from release scope. Do not invent missing cost estimates or approval dates; consult the actual issue records.
+Pet breeding (#43) is excluded from release scope. Do not invent missing cost estimates or approval dates; refer to the original coursework records if authorized.
