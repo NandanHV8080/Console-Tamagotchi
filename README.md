@@ -23,6 +23,8 @@ This collaborative academic project demonstrates **Python backend development, s
 
 ## Product demonstration
 
+**[Watch the gameplay demonstration (Google Drive)](https://drive.google.com/drive/folders/1aId7kTBeNk37J6gqmqnTOsyYRiH5mGKG)** — a publicly shared folder containing 17 video clips (19 minutes, 57 seconds total), showcasing the core gameplay and additional features.
+
 A sample from the integrated terminal interface:
 
 ```text
